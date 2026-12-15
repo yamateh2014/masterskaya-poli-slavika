@@ -253,7 +253,7 @@
   {
    "id": "wand-kitty",
    "cat": "wand",
-   "name": "Палочка «Котёнок»",
+   "name": "Палочка «Китти»",
    "price": "649",
    "model": "models/wand-kitty.glb",
    "thumb": "img/thumbs/wand-kitty.webp"
