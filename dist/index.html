@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мастерская Поли и Славика — игрушки и декор, 3D-печать</title>
+<meta name="description" content="Игрушки и декор на 3D-принтере: еда для игры в кафе, фрукты, десерты, волшебные палочки. Каждую модель можно покрутить в 3D.">
+<link rel="icon" href="img/avatar.png">
+<meta property="og:title" content="Мастерская Поли и Славика">
+<meta property="og:description" content="Игрушки и декор на 3D-принтере. Покрутите каждую модель в 3D.">
+<meta property="og:image" content="https://yamateh2014.github.io/masterskaya-poli-slavika/img/avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stripe"></div>
+<header class="hero">
+  <div class="hero-text">
+    <p class="kicker">Игрушки и декор • 3D-печать</p>
+    <h1>Мастерская<br><span class="poli">Поли</span> и <span class="slava">Славика</span></h1>
+    <p class="lead">Печатаем на 3D-принтере еду для игры в кафе, фрукты, десерты и волшебные палочки. Нажмите на любую игрушку и покрутите её со всех сторон.</p>
+    <a class="cta" id="ctaTop" href="#order" hidden>Как заказать</a>
+  </div>
+  <img class="kids" src="img/kids.png" alt="Поля и Славик с гусёнком" width="640" height="427">
+</header>
+
+<nav class="chips" id="chips" aria-label="Разделы"></nav>
+
+<main id="list"></main>
+
+<section class="order" id="order">
+  <h2>Как заказать</h2>
+  <ol>
+    <li>Выберите игрушку и цвет — можно попросить свои цвета.</li>
+    <li>Напишите нам, обсудим срок. Обычно печать занимает 1–3 дня.</li>
+    <li>Заберите заказ или договоримся о доставке.</li>
+  </ol>
+  <div class="contacts" id="contacts"></div>
+</section>
+
+<footer class="foot">
+  <img src="img/avatar.png" alt="" width="56" height="56">
+  <p>Мастерская Поли и Славика • игрушки на 3D-принтере из PLA<br><small>Модели показаны набором деталей, как они печатаются. Цвета на экране могут немного отличаться.</small></p>
+</footer>
+<div class="stripe"></div>
+
+<dialog id="viewer" aria-labelledby="vTitle">
+  <div class="v-head">
+    <div>
+      <p class="v-cat" id="vCat"></p>
+      <h2 id="vTitle"></h2>
+      <p class="v-note" id="vNote"></p>
+    </div>
+    <div class="v-right">
+      <p class="v-price" id="vPrice"></p>
+      <button class="v-close" id="vClose" aria-label="Закрыть">✕</button>
+    </div>
+  </div>
+  <div class="v-stage" id="vStage">
+    <div class="v-load" id="vLoad"><span></span>Загружаем модель…</div>
+    <img id="vPhoto" alt="" hidden>
+  </div>
+  <div class="v-foot">
+    <p class="v-hint" id="vHint">Крутите мышью или пальцем, приближайте колёсиком или двумя пальцами</p>
+    <div class="v-btns">
+      <button class="ghost" id="vPrev" aria-label="Предыдущая">←</button>
+      <button class="ghost" id="vSpin">Пауза</button>
+      <button class="ghost" id="vNext" aria-label="Следующая">→</button>
+      <a class="cta small" id="vOrder" href="#order" hidden>Заказать</a>
+    </div>
+  </div>
+</dialog>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+ВИТРИНА «Мастерская Поли и Славика»
+
+dist/ — готовый сайт (index.html, модели models/*.glb, миниатюры img/thumbs).
+Его можно выложить на любой статический хостинг (GitHub Pages, свой nginx).
+Двойной клик по index.html НЕ сработает: браузер не даёт грузить модели
+с диска, нужен сервер (см. ниже).
+
+Посмотреть локально:
+  ~/.venvs/mesh/bin/python tools/serve.py 8791
+  открыть http://127.0.0.1:8791
+
+Поменять цену, название или описание:
+  править tools/catalog.json, потом
+  ~/.venvs/mesh/bin/python tools/build_catalog.py
+
+Добавить новую модель:
+  1) скачать 3MF, дописать товар в tools/catalog.json ("sources": [["путь к 3MF"]],
+     при желании номера столов: [["путь", [1, 2]]])
+  2) ~/.venvs/mesh/bin/python tools/mf2glb.py <id товара>
+  3) запустить serve.py и открыть http://127.0.0.1:8791/?thumbs=1 —
+     миниатюры пересоберутся в dist/img/thumbs
+  4) ~/.venvs/mesh/bin/python tools/build_catalog.py
+
+Контакты (Telegram, WhatsApp, ВК): поле "contacts" в tools/catalog.json,
+пустой url — кнопка не показывается.

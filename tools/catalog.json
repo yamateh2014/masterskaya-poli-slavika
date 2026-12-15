@@ -1,0 +1,340 @@
+{
+ "categories": [
+  {
+   "id": "home",
+   "title": "Для дома",
+   "emoji": "🏡"
+  },
+  {
+   "id": "cafe",
+   "title": "Играем в кафе",
+   "emoji": "🍟"
+  },
+  {
+   "id": "pizza",
+   "title": "Пицца и пироги",
+   "emoji": "🍕"
+  },
+  {
+   "id": "fruit",
+   "title": "Овощи и фрукты",
+   "emoji": "🥑"
+  },
+  {
+   "id": "sweet",
+   "title": "Десерты и какао",
+   "emoji": "🍦"
+  },
+  {
+   "id": "wand",
+   "title": "Волшебные палочки",
+   "emoji": "🪄"
+  }
+ ],
+ "contacts": [
+  {
+   "label": "Написать в Telegram",
+   "kind": "tg",
+   "url": ""
+  },
+  {
+   "label": "Написать в WhatsApp",
+   "kind": "wa",
+   "url": ""
+  },
+  {
+   "label": "Группа ВКонтакте",
+   "kind": "vk",
+   "url": ""
+  }
+ ],
+ "products": [
+  {
+   "id": "geese",
+   "cat": "home",
+   "name": "Накладка «Два гуся»",
+   "price": "799",
+   "note": "Накладка на выключатель",
+   "sources": [
+    [
+     "/Users/vtrefilov/Documents/ChatGPT/метеостанция/Два гуся/Два гуся.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "ball",
+   "cat": "home",
+   "name": "Новогодний шар-конфетница",
+   "price": "1 299",
+   "note": "Открывается, внутрь — конфеты",
+   "photo": "img/ball.png"
+  },
+  {
+   "id": "fries",
+   "cat": "cafe",
+   "name": "Картошка фри с соусницей",
+   "price": "1 000",
+   "sources": [
+    [
+     "~/Downloads/Fries+and+Dip.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "ketchup",
+   "cat": "cafe",
+   "name": "Кетчуп",
+   "price": "499",
+   "sources": [
+    [
+     "~/Downloads/Spielzeug-Ketchupflasche.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "turkey",
+   "cat": "cafe",
+   "name": "Куриная ножка",
+   "price": "400 / 600",
+   "note": "Маленькая — 400 ₽, большая — 600 ₽",
+   "sources": [
+    [
+     "~/Downloads/Mini+Pixel+Turkey+Leg+Fidget.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "hotdog",
+   "cat": "cafe",
+   "name": "Хот-дог",
+   "price": "500",
+   "note": "Сосиска крутится в булочке",
+   "sources": [
+    [
+     "~/Downloads/HotDogTwisty_PrintProfile.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "pasta",
+   "cat": "cafe",
+   "name": "Макароны",
+   "price": "1 300",
+   "note": "Коробка, паста, миска и вилка",
+   "sources": [
+    [
+     "~/Downloads/Pasta Playset_Pasta Box, Noodles, Bowl & Funny Fork.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "pizza",
+   "cat": "pizza",
+   "name": "Пицца",
+   "price": "1 100",
+   "note": "Кусочки пиццы с корочкой",
+   "sources": [
+    [
+     "~/Downloads/Mini+Pixel+Pizza+Slices+(2+Styles).3mf"
+    ]
+   ]
+  },
+  {
+   "id": "pizza-box",
+   "cat": "pizza",
+   "name": "Кусочек пиццы в коробке",
+   "price": "1 500",
+   "sources": [
+    [
+     "~/Downloads/Mini+Pixel+Pizza+Slices+(2+Styles).3mf",
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     "~/Downloads/Mini+Pixel+Pizza+Boxes+(2+Styles).3mf",
+     [
+      1,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "pumpkin",
+   "cat": "pizza",
+   "name": "Тыквенный пирог",
+   "price": "1 100",
+   "sources": [
+    [
+     "~/Downloads/Mini+Pixel+Pumpkin+Pie+Slices+and+Pie+Pan.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "pie",
+   "cat": "pizza",
+   "name": "Пирог в тарелке",
+   "price": "1 100",
+   "note": "Шесть долек вынимаются по одной",
+   "glb": "/Users/vtrefilov/Documents/ChatGPT/метеостанция/Пирог в тарелке/Пирог в сборе.glb"
+  },
+  {
+   "id": "avocado",
+   "cat": "fruit",
+   "name": "Авокадо",
+   "price": "500",
+   "sources": [
+    [
+     "~/Downloads/Fuzzy+Avocado+Passthrough.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "banana",
+   "cat": "fruit",
+   "name": "Банан",
+   "price": "600",
+   "note": "Чистится как настоящий",
+   "sources": [
+    [
+     "~/Downloads/Fidget+Banana.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "mandarin",
+   "cat": "fruit",
+   "name": "Мандарин",
+   "price": "400",
+   "sources": [
+    [
+     "~/Downloads/Limau+Link+twisty+fidget+flat+bottom.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "tomato",
+   "cat": "fruit",
+   "name": "Помидор",
+   "price": "350",
+   "sources": [
+    [
+     "~/Downloads/Pasta+Play+Set_Tomato+Twist+Fidget.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "egg",
+   "cat": "fruit",
+   "name": "Яйцо",
+   "price": "200",
+   "sources": [
+    [
+     "~/Downloads/Toy+egg (1).3mf"
+    ]
+   ]
+  },
+  {
+   "id": "olive",
+   "cat": "fruit",
+   "name": "Оливковое масло",
+   "price": "499",
+   "sources": [
+    [
+     "~/Downloads/RJ_Design_-_Olive_Oil_Bottle_passthrough_Sep_Plate_By_Layer.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "cocoa",
+   "cat": "sweet",
+   "name": "Какао",
+   "price": "600",
+   "sources": [
+    [
+     "~/Downloads/Spill+the+Tea+Fidget.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "icecream-slide",
+   "cat": "sweet",
+   "name": "Мороженое раздвижное",
+   "price": "499",
+   "sources": [
+    [
+     "~/Downloads/迷你雪糕伸缩剑.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "icecream-melt",
+   "cat": "sweet",
+   "name": "Мороженое растаявшее",
+   "price": "499",
+   "sources": [
+    [
+     "~/Downloads/冰淇淋玩具.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "donuts",
+   "cat": "sweet",
+   "name": "Мастерская пончиков",
+   "price": "2 499",
+   "note": "Пончики, глазурь и посыпки",
+   "sources": [
+    [
+     "~/Downloads/甜甜圈设计工坊：基本套装.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "wand-octopus",
+   "cat": "wand",
+   "name": "Палочка «Осьминог»",
+   "price": "649",
+   "sources": [
+    [
+     "~/Downloads/Octopus_wand+a1+mini.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "wand-stitch",
+   "cat": "wand",
+   "name": "Палочка «Стич»",
+   "price": "649",
+   "sources": [
+    [
+     "~/Downloads/STICH+FULL.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "wand-spider",
+   "cat": "wand",
+   "name": "Палочка «Человек-паук»",
+   "price": "649",
+   "sources": [
+    [
+     "~/Downloads/SPIDERMAN+FULL.3mf"
+    ]
+   ]
+  },
+  {
+   "id": "wand-kitty",
+   "cat": "wand",
+   "name": "Палочка «Котёнок»",
+   "price": "649",
+   "sources": [
+    [
+     "~/Downloads/VERCION+AMS+Y+PROYECTO++DIVIDIDO+POR+COLORES.3mf"
+    ]
+   ]
+  }
+ ]
+}

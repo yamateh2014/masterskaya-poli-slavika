@@ -1,0 +1,262 @@
+{
+ "categories": [
+  {
+   "id": "home",
+   "title": "Для дома",
+   "emoji": "🏡"
+  },
+  {
+   "id": "cafe",
+   "title": "Играем в кафе",
+   "emoji": "🍟"
+  },
+  {
+   "id": "pizza",
+   "title": "Пицца и пироги",
+   "emoji": "🍕"
+  },
+  {
+   "id": "fruit",
+   "title": "Овощи и фрукты",
+   "emoji": "🥑"
+  },
+  {
+   "id": "sweet",
+   "title": "Десерты и какао",
+   "emoji": "🍦"
+  },
+  {
+   "id": "wand",
+   "title": "Волшебные палочки",
+   "emoji": "🪄"
+  }
+ ],
+ "contacts": [
+  {
+   "label": "Написать в Telegram",
+   "kind": "tg",
+   "url": ""
+  },
+  {
+   "label": "Написать в WhatsApp",
+   "kind": "wa",
+   "url": ""
+  },
+  {
+   "label": "Группа ВКонтакте",
+   "kind": "vk",
+   "url": ""
+  }
+ ],
+ "products": [
+  {
+   "id": "geese",
+   "cat": "home",
+   "name": "Накладка «Два гуся»",
+   "price": "799",
+   "note": "Накладка на выключатель",
+   "model": "models/geese.glb",
+   "thumb": "img/thumbs/geese.webp"
+  },
+  {
+   "id": "ball",
+   "cat": "home",
+   "name": "Новогодний шар-конфетница",
+   "price": "1 299",
+   "note": "Открывается, внутрь — конфеты",
+   "photo": "img/ball.png",
+   "thumb": "img/ball.png"
+  },
+  {
+   "id": "fries",
+   "cat": "cafe",
+   "name": "Картошка фри с соусницей",
+   "price": "1 000",
+   "model": "models/fries.glb",
+   "thumb": "img/thumbs/fries.webp"
+  },
+  {
+   "id": "ketchup",
+   "cat": "cafe",
+   "name": "Кетчуп",
+   "price": "499",
+   "model": "models/ketchup.glb",
+   "thumb": "img/thumbs/ketchup.webp"
+  },
+  {
+   "id": "turkey",
+   "cat": "cafe",
+   "name": "Куриная ножка",
+   "price": "400 / 600",
+   "note": "Маленькая — 400 ₽, большая — 600 ₽",
+   "model": "models/turkey.glb",
+   "thumb": "img/thumbs/turkey.webp"
+  },
+  {
+   "id": "hotdog",
+   "cat": "cafe",
+   "name": "Хот-дог",
+   "price": "500",
+   "note": "Сосиска крутится в булочке",
+   "model": "models/hotdog.glb",
+   "thumb": "img/thumbs/hotdog.webp"
+  },
+  {
+   "id": "pasta",
+   "cat": "cafe",
+   "name": "Макароны",
+   "price": "1 300",
+   "note": "Коробка, паста, миска и вилка",
+   "model": "models/pasta.glb",
+   "thumb": "img/thumbs/pasta.webp"
+  },
+  {
+   "id": "pizza",
+   "cat": "pizza",
+   "name": "Пицца",
+   "price": "1 100",
+   "note": "Кусочки пиццы с корочкой",
+   "model": "models/pizza.glb",
+   "thumb": "img/thumbs/pizza.webp"
+  },
+  {
+   "id": "pizza-box",
+   "cat": "pizza",
+   "name": "Кусочек пиццы в коробке",
+   "price": "1 500",
+   "model": "models/pizza-box.glb",
+   "thumb": "img/thumbs/pizza-box.webp"
+  },
+  {
+   "id": "pumpkin",
+   "cat": "pizza",
+   "name": "Тыквенный пирог",
+   "price": "1 100",
+   "model": "models/pumpkin.glb",
+   "thumb": "img/thumbs/pumpkin.webp"
+  },
+  {
+   "id": "pie",
+   "cat": "pizza",
+   "name": "Пирог в тарелке",
+   "price": "1 100",
+   "note": "Шесть долек вынимаются по одной",
+   "model": "models/pie.glb",
+   "thumb": "img/thumbs/pie.webp"
+  },
+  {
+   "id": "avocado",
+   "cat": "fruit",
+   "name": "Авокадо",
+   "price": "500",
+   "model": "models/avocado.glb",
+   "thumb": "img/thumbs/avocado.webp"
+  },
+  {
+   "id": "banana",
+   "cat": "fruit",
+   "name": "Банан",
+   "price": "600",
+   "note": "Чистится как настоящий",
+   "model": "models/banana.glb",
+   "thumb": "img/thumbs/banana.webp"
+  },
+  {
+   "id": "mandarin",
+   "cat": "fruit",
+   "name": "Мандарин",
+   "price": "400",
+   "model": "models/mandarin.glb",
+   "thumb": "img/thumbs/mandarin.webp"
+  },
+  {
+   "id": "tomato",
+   "cat": "fruit",
+   "name": "Помидор",
+   "price": "350",
+   "model": "models/tomato.glb",
+   "thumb": "img/thumbs/tomato.webp"
+  },
+  {
+   "id": "egg",
+   "cat": "fruit",
+   "name": "Яйцо",
+   "price": "200",
+   "model": "models/egg.glb",
+   "thumb": "img/thumbs/egg.webp"
+  },
+  {
+   "id": "olive",
+   "cat": "fruit",
+   "name": "Оливковое масло",
+   "price": "499",
+   "model": "models/olive.glb",
+   "thumb": "img/thumbs/olive.webp"
+  },
+  {
+   "id": "cocoa",
+   "cat": "sweet",
+   "name": "Какао",
+   "price": "600",
+   "model": "models/cocoa.glb",
+   "thumb": "img/thumbs/cocoa.webp"
+  },
+  {
+   "id": "icecream-slide",
+   "cat": "sweet",
+   "name": "Мороженое раздвижное",
+   "price": "499",
+   "model": "models/icecream-slide.glb",
+   "thumb": "img/thumbs/icecream-slide.webp"
+  },
+  {
+   "id": "icecream-melt",
+   "cat": "sweet",
+   "name": "Мороженое растаявшее",
+   "price": "499",
+   "model": "models/icecream-melt.glb",
+   "thumb": "img/thumbs/icecream-melt.webp"
+  },
+  {
+   "id": "donuts",
+   "cat": "sweet",
+   "name": "Мастерская пончиков",
+   "price": "2 499",
+   "note": "Пончики, глазурь и посыпки",
+   "model": "models/donuts.glb",
+   "thumb": "img/thumbs/donuts.webp"
+  },
+  {
+   "id": "wand-octopus",
+   "cat": "wand",
+   "name": "Палочка «Осьминог»",
+   "price": "649",
+   "model": "models/wand-octopus.glb",
+   "thumb": "img/thumbs/wand-octopus.webp"
+  },
+  {
+   "id": "wand-stitch",
+   "cat": "wand",
+   "name": "Палочка «Стич»",
+   "price": "649",
+   "model": "models/wand-stitch.glb",
+   "thumb": "img/thumbs/wand-stitch.webp"
+  },
+  {
+   "id": "wand-spider",
+   "cat": "wand",
+   "name": "Палочка «Человек-паук»",
+   "price": "649",
+   "model": "models/wand-spider.glb",
+   "thumb": "img/thumbs/wand-spider.webp"
+  },
+  {
+   "id": "wand-kitty",
+   "cat": "wand",
+   "name": "Палочка «Котёнок»",
+   "price": "649",
+   "model": "models/wand-kitty.glb",
+   "thumb": "img/thumbs/wand-kitty.webp"
+  }
+ ]
+}
