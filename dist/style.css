@@ -106,3 +106,6 @@ dialog::backdrop{background:#2a1a10aa;backdrop-filter:blur(3px)}
 [hidden]{display:none!important}
 @media(max-width:850px){.workshop{flex-wrap:wrap;gap:9px;padding:0 14px}.rollerlink{flex:auto;width:100%;gap:10px;padding:10px}.rollerlink img{width:26%;border-radius:14px}.authlink{width:100%;padding:8px}.rollerlink b{font-size:17px}.rollerlink small,.rollerlink strong{font-size:13px}.rollerlink strong{max-width:84px}}
 @media(max-width:520px){.v-head{flex-wrap:wrap-reverse}.v-right{width:100%;justify-content:space-between}.v-foot .v-btns{width:100%;flex-wrap:wrap;justify-content:center}}
+.v-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.v-actions .edit{font-weight:900;color:#205381;font-size:15px;text-decoration:none;padding:6px 12px;border-radius:20px;background:#d9e8f7}
+.v-actions .edit:hover{text-decoration:underline}

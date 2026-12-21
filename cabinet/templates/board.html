@@ -17,7 +17,7 @@
 <label>Сообщение клиенту<textarea rows="2" name="message" maxlength="450" placeholder="Например, стоимость и срок изготовления">{{order.message}}</textarea></label>
 <div class="filter"><label>Этап<select name="stage">{% for key,name in stages %}<option value="{{key}}" {% if key == order.stage %}selected{% endif %}>{{name}}</option>{% endfor %}</select></label>
 <button class="secondary">Сохранить</button>{% if not order.total %}<a href="/cabinet/{{order.id}}/file/" download>Скачать макет ↓</a>{% endif %}</div></form>{% endif %}</article>
-{% empty %}<div class="panel empty"><h2>{% if q or active %}Заказов по фильтру нет{% else %}Заказов пока нет{% endif %}</h2><p>{% if user.is_staff %}Новые заявки из редактора появятся здесь.{% else %}Добавьте название и знаки по краям, посмотрите оттиск и оформите первый заказ.{% endif %}</p></div>
+{% empty %}<div class="panel empty"><h2>{% if q or active %}Заказов по фильтру нет{% else %}Заказов пока нет{% endif %}</h2><p>{% if user.is_staff %}Здесь появятся заявки на товары и роллеры.{% else %}<a href="/">Откройте витрину</a> или создайте свой роллер. После оформления здесь появится заказ.{% endif %}</p></div>
 {% endfor %}
 {% if page.has_other_pages %}<div class="viewbar">{% if page.has_previous %}<a href="?q={{q|urlencode}}&amp;stage={{active}}&amp;p={{page.previous_page_number}}">← Назад</a>{% endif %}
 <span>{{page.number}} из {{page.paginator.num_pages}}</span>{% if page.has_next %}<a href="?q={{q|urlencode}}&amp;stage={{active}}&amp;p={{page.next_page_number}}">Далее →</a>{% endif %}</div>{% endif %}

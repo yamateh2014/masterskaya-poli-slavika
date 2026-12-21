@@ -50,7 +50,13 @@ def with_photos(q):
 
 @require_GET
 def public(request):
-    items = [listing(p) for p in with_photos(Product.objects.filter(visible=True).order_by("id"))]
+    manage = can_edit(request.user)
+    items = []
+    for p in with_photos(Product.objects.filter(visible=True).order_by("id")):
+        data = listing(p)
+        if manage:
+            data["edit"] = f"/cabinet/products/{p.id}/"
+        items.append(data)
     return JsonResponse({**catalog,"products":items})
 
 

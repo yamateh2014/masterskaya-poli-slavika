@@ -92,9 +92,12 @@ class Catalog(TestCase):
         item=Product.objects.get()
         edit=f"/cabinet/products/{item.id}/"
         catalog="/cabinet/catalog/"
-        picture=self.client.get(catalog).json()["products"][0]["photo"]
+        listed = self.client.get(catalog).json()["products"][0]
+        self.assertEqual(listed["edit"],edit)
+        picture=listed["photo"]
         self.assertEqual(self.client.get(picture)["Content-Type"],"image/webp")
         self.client.force_login(self.customer)
+        self.assertNotIn("edit",self.client.get(catalog).json()["products"][0])
         self.assertEqual(self.client.post(edit,data).status_code,404)
         self.assertEqual(self.client.get(new).status_code,404)
         self.assertEqual(self.client.get("/cabinet/products/").status_code,404)

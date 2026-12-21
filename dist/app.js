@@ -9,8 +9,13 @@ if (!pages) try {
   const response = await fetch('/cabinet/catalog/', {cache:'no-store'});
   if (response.ok) {data=await response.json();live=true}
 } catch {}
+if (!live && ['makershop3d.ru','www.makershop3d.ru'].includes(location.hostname)) {
+  $('#list').textContent='Каталог сейчас недоступен. Попробуйте обновить страницу через минуту.';
+  $('#order').hidden=true;
+  throw new Error('Нет связи с каталогом');
+}
 if (!live) data = await (await fetch('catalog.json', { cache:'no-cache' })).json();
-if (!live) $('.authlink').hidden=true;
+$('.authlink').hidden=!live;
 if (live) {
   $('#order').hidden=true;$('#vOrder').hidden=false;
 }
@@ -174,6 +179,8 @@ async function open(i, push = true, media = 0) {
   cur = (i + items.length) % items.length;
   const p = items[cur];
   $('#vTitle').textContent = p.name;
+  $('#vEdit').hidden=!p.edit;
+  if (p.edit) $('#vEdit').href=p.edit; else $('#vEdit').removeAttribute('href');
   $('#vCat').textContent = cats[p.cat]?.title || '';
   $('#vNote').textContent = p.note || '';
   $('#vPrice').textContent = rub(p.price);

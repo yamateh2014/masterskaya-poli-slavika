@@ -10,7 +10,8 @@
 <b>Изменить →</b></a>{% endfor %}
 </div><script>
 document.querySelector('#search').oninput = e => document.querySelectorAll('.productCard').forEach(el => {
- el.hidden = !el.innerText.toLowerCase().includes(e.target.value.toLowerCase().trim()) && !el.textContent.toLowerCase().includes(e.target.value.toLowerCase().trim());
+ const clean=t=>t.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
+ el.hidden = !clean(el.textContent).includes(clean(e.target.value));
 })
 </script>
 {% endblock %}

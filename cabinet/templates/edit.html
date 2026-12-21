@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
-<a href="/cabinet/products/">← Все товары</a>
+<div class="viewbar"><a href="/cabinet/products/">← Все товары</a>
+{% if item.pk and item.visible %}<a href="/#{{item.slug}}" target="_blank" rel="noopener">На витрине ↗</a>{% endif %}</div>
 <div class="heading"><h1>{% if item.pk %}Карточка товара{% else %}Новый товар{% endif %}</h1></div>
 <form method="post" class="panel edit" enctype="multipart/form-data">
 {% csrf_token %}<input type="hidden" name="revision" value="{{item.revision}}">{{form.non_field_errors}}
