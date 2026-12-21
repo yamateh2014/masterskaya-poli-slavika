@@ -15,7 +15,7 @@ from django.views.decorators.http import require_GET, require_POST, require_http
 
 from .layout import read_layout, preview
 from .models import Order
-from . import products
+from . import generator, products
 
 
 def private(get_response):
@@ -50,7 +50,7 @@ def enter(request, signup=False):
     target = "/roller/?order=1" if request.GET.get("next") == "roller" else "/cabinet/"
     import re
     requested = request.GET.get("next","")
-    if requested=="/cabinet/products/":
+    if requested == "/cabinet/products/" or re.fullmatch(r"/cabinet/(?:[0-9]{1,18}/)?generator/", requested):
         target=requested
     if re.fullmatch(r"/cabinet/buy/[-a-zA-Z0-9_]+/",requested):
         target = requested
@@ -164,6 +164,10 @@ def password(request):
 
 
 urlpatterns = [
+    path("cabinet/generator/", generator.page, name="generator"),
+    path("cabinet/<int:pk>/generator/", generator.page, name="generate_order"),
+    path("cabinet/generator/app.js", generator.script, {"worker": False}),
+    path("cabinet/generator/worker.js", generator.script, {"worker": True}),
     path("cabinet/password/",password),
     path("cabinet/catalog/",products.public),
     path("cabinet/photos/<int:pk>/<str:kind>.webp",products.photo),

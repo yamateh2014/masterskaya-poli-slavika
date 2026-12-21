@@ -2,6 +2,8 @@ import base64
 import json
 import uuid
 import secrets
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from django.contrib.auth.models import User
 from django.test import TestCase, Client
 from .models import Order
@@ -52,6 +54,55 @@ class Orders(TestCase):
         self.assertEqual(self.client.post("/cabinet/order/",self.data).status_code,302)
         self.assertEqual(self.client.get(base+"file/").status_code,302)
 
+    def test_generator(self):
+        order_id = self.client.post("/cabinet/order/", self.data).json()["id"]
+        order = Order.objects.get(pk=order_id)
+        folder = "/cabinet/generator/"
+        link = f"/cabinet/{order_id}/generator/"
+        with TemporaryDirectory() as tmp, self.settings(GENERATOR_DIR=Path(tmp)):
+            self.client.force_login(self.staff)
+            self.assertContains(self.client.get(link), "локальном генераторе", status_code=503)
+            self.assertEqual(self.client.get(folder + "worker.js").status_code, 503)
+            Path(tmp, "worker.js").write_text("/* test */")
+            Path(tmp, "LICENSES.txt").write_text("test")
+            for user in [self.first, self.second, None]:
+                if user:
+                    self.client.force_login(user)
+                    self.assertNotContains(self.client.get("/cabinet/"), "generator/")
+                else:
+                    self.client.logout()
+                for path in [folder, link]:
+                    self.assertEqual(self.client.get(path).status_code, 404 if user else 302)
+                for path in ["worker.js", "app.js"]:
+                    self.assertEqual(self.client.get(folder + path).status_code, 404)
+            self.client.force_login(self.staff)
+            self.assertEqual(self.client.get("/cabinet/enter/", {"next": link}).url, link)
+            self.assertEqual(self.client.get("/cabinet/enter/", {"next": "//example.org/"}).url, "/cabinet/")
+            board = self.client.get("/cabinet/")
+            for path in (folder, link):
+                self.assertContains(board, f'href="{path}"')
+            self.assertContains(self.client.get(folder), 'id="line1"')
+            page = self.client.get(link)
+            self.assertContains(page, order.layout["mask"])
+            self.assertNotContains(page, 'id="line1"')
+            self.assertNotContains(page, order.contact)
+            self.assertNotContains(page, order.note)
+            self.assertIn("no-store", page["Cache-Control"])
+            for path in ("app.js", "worker.js"):
+                script = self.client.get(folder + path)
+                self.assertEqual(script.status_code, 200)
+                self.assertIn("no-store", script["Cache-Control"])
+                self.assertEqual(script["Cross-Origin-Resource-Policy"], "same-origin")
+                self.assertTrue(b"".join(script.streaming_content))
+            self.assertEqual(self.client.post(link).status_code, 405)
+            self.assertEqual(self.client.get(folder + "LICENSES.txt").status_code, 404)
+            self.assertEqual(self.client.get("/worker.js").status_code, 404)
+            self.assertEqual(Order.objects.get(pk=order_id).updated, order.updated)
+            order.layout, order.unit_price = {}, 900
+            order.save()
+            self.assertEqual(self.client.get(link).status_code, 404)
+            self.assertNotContains(self.client.get("/cabinet/"), link)
+
     def test_bad(self):
         for data in (dict(art="{}"),dict(art='{"mask":"foo"}'),dict(count=-1),dict(count=1000),
                      dict(art=self.data["art"].replace("heart","svg")),dict(art=self.data["art"].replace("heart","qr"))):
@@ -79,6 +130,11 @@ class Catalog(TestCase):
         self.editor.groups.add(Group.objects.create(name="Редакторы товаров"))
         self.customer = User.objects.create_user(username="гость")
         self.client.force_login(self.editor)
+
+    def test_catalog_editor_has_no_generator(self):
+        self.assertNotContains(self.client.get("/cabinet/"), "generator/")
+        for path in ("", "worker.js", "app.js"):
+            self.assertEqual(self.client.get("/cabinet/generator/" + path).status_code, 404)
 
     def test_edit(self):
         from django.core.files.uploadedfile import SimpleUploadedFile

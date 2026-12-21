@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
+GENERATOR_DIR = Path(os.environ.get("PS_GENERATOR_DIR", "/opt/polislava-generator"))
 SECRET_KEY = os.environ["PS_SECRET"]
 ALLOWED_HOSTS = os.environ.get("PS_HOSTS", "localhost,127.0.0.1").split(",")
 ROOT_URLCONF = "cabinet.views"

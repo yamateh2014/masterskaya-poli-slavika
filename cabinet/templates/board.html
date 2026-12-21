@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
 {% block content %}<a href="/cabinet/password/">Сменить пароль</a>
-<div class="viewbar heading"><div><span class="over">{{user.username}}</span><h1>{% if user.is_staff %}Все заказы{% else %}Мои заказы{% endif %}</h1></div>{% if edit_products %}<a class="primary" href="/cabinet/products/">Товары</a>{% endif %}<a class="primary" href="/roller/">Создать роллер</a></div>
+<div class="viewbar heading"><div><span class="over">{{user.username}}</span><h1>{% if user.is_staff %}Все заказы{% else %}Мои заказы{% endif %}</h1></div>{% if edit_products %}<a class="primary" href="/cabinet/products/">Товары</a>{% endif %}
+{% if user.is_staff %}<a class="primary" href="{% url 'generator' %}">Создать свой роллер</a>
+{% else %}<a class="primary" href="/roller/">Создать роллер</a>{% endif %}</div>
 {% if user.is_staff %}<form class="filter">
 <label>Поиск<input type="search" name="q" value="{{q}}" placeholder="Номер, название, контакт"></label>
 <label>Статус<select name="stage"><option value="">Все статусы</option>{% for key,name in stages %}<option value="{{key}}" {% if key == active %}selected{% endif %}>{{name}}</option>{% endfor %}</select></label>
@@ -13,10 +15,15 @@
 {% endif %}<p>{% if not order.total %}<strong>Роллер · {{order.count}} шт.</strong>{% endif %} &nbsp; {{order.contact}} {% if user.is_staff %} · {{order.owner.username}}{% endif %}</p>
 {% if order.note %}<p>{{order.note|linebreaksbr}}</p>{% endif %}
 {% if order.message %}<div class="reply"><b>Ответ мастерской</b><p>{{order.message|linebreaksbr}}</p></div>{% endif %}
-{% if user.is_staff %}<form class="change" method="post" action="/cabinet/{{order.id}}/update/">{% csrf_token %}
+{% if user.is_staff %}
+{% if not order.total %}<div class="tone">
+<a class="primary" href="{% url 'generate_order' order.id %}">Построить 3D-модель</a>
+<a href="/cabinet/{{order.id}}/file/" download>Скачать макет JSON ↓</a>
+</div>{% endif %}
+<form class="change" method="post" action="/cabinet/{{order.id}}/update/">{% csrf_token %}
 <label>Сообщение клиенту<textarea rows="2" name="message" maxlength="450" placeholder="Например, стоимость и срок изготовления">{{order.message}}</textarea></label>
 <div class="filter"><label>Этап<select name="stage">{% for key,name in stages %}<option value="{{key}}" {% if key == order.stage %}selected{% endif %}>{{name}}</option>{% endfor %}</select></label>
-<button class="secondary">Сохранить</button>{% if not order.total %}<a href="/cabinet/{{order.id}}/file/" download>Скачать макет ↓</a>{% endif %}</div></form>{% endif %}</article>
+<button class="secondary">Сохранить</button></div></form>{% endif %}</article>
 {% empty %}<div class="panel empty"><h2>{% if q or active %}Заказов по фильтру нет{% else %}Заказов пока нет{% endif %}</h2><p>{% if user.is_staff %}Здесь появятся заявки на товары и роллеры.{% else %}<a href="/">Откройте витрину</a> или создайте свой роллер. После оформления здесь появится заказ.{% endif %}</p></div>
 {% endfor %}
 {% if page.has_other_pages %}<div class="viewbar">{% if page.has_previous %}<a href="?q={{q|urlencode}}&amp;stage={{active}}&amp;p={{page.previous_page_number}}">← Назад</a>{% endif %}

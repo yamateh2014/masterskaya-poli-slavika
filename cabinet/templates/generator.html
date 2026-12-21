@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if order_id %}Роллер № {{ order_id }}{% else %}Свой роллер{% endif %} · Мастерская Поли и Славика</title>
+<link rel="stylesheet" href="/roller/style.css">
+<style>
+.paperRoll img,.wide img{display:block;width:100%;height:auto}
+.wide img{min-width:890px}
+#cancel{display:block;margin:12px auto 0}
+#result{margin:18px 0 4px}
+#result .options{gap:10px}
+#result a{padding:14px 6px;font-size:16px}
+#stats{font-weight:800;color:var(--green);margin:14px 0 0}
+#warning.busy::before{content:"";display:inline-block;width:12px;height:12px;margin-right:9px;vertical-align:-2px;border-radius:50%;border:2px solid #23624744;border-top-color:var(--green);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#warning.busy::before{animation:none}}
+@media(max-width:355px){#result .options{grid-template-columns:1fr}}
+</style></head>
+<body{% if order_id %} class="white"{% endif %}>
+<div class="gingham"></div>
+<header><a class="brand" href="/"><img src="/img/avatar.png" alt="" width="55" height="55"><span>Мастерская<br><b>Поли и Славика</b></span></a>
+<a href="/cabinet/{% if order_id %}?q={{ order_id }}#order-{{ order_id }}{% endif %}">← К заказам</a></header>
+<main>
+<div class="intro"><span class="over">Мастерская · Только для владельца</span>
+<h1>{% if order_id %}Роллер по заказу № {{ order_id }}{% else %}Свой роллер{% endif %}</h1></div>
+{% if not licenses %}
+<p class="notice error">Модуль 3D временно недоступен. {% if order_id %}<a href="/cabinet/{{ order_id }}/file/" download>Скачайте макет заказа</a> и откройте его в локальном генераторе на Mac.{% else %}Используйте локальный генератор на Mac.{% endif %}</p>
+{% else %}
+<section class="layout"><div class="left">
+<div class="paper">
+<div class="product"><img src="/roller/roller.webp" alt="Роликовый штамп мастерской со сменным барабаном">
+<span class="sample">Образец мастерской</span></div>
+<div class="view">
+<div class="viewbar"><h2>{% if order_id %}Оттиск из заказа{% else %}Ваш оттиск{% endif %}</h2><button class="plain" id="zoom">Увеличить ↗</button></div>
+<div class="paperRoll">
+{% if order_id %}<img src="/cabinet/{{ order_id }}/preview.png" width="3142" height="350" alt="Оттиск из заказа № {{ order_id }}">
+{% else %}<canvas id="preview" width="3142" height="350" aria-label="Макет оттиска"></canvas>{% endif %}
+</div>
+<div class="measure"><span>Один оборот · 125,7 мм</span></div>
+</div></div>
+{% if not order_id %}<div class="tone"><span>Цвет для примера</span><div id="colors" role="group" aria-label="Цвет оттиска"></div><button id="surface" class="plain">На белой бумаге</button></div>{% endif %}
+</div>
+<div class="panel" data-order="{{ order_id|default_if_none:'' }}">
+{% if order_id %}
+<h2>Файлы для печати</h2>
+<small>Рисунок взят из сохранённого макета клиента. Заказ останется без изменений.</small>
+{{ mask|json_script:"order-mask" }}
+{% else %}
+<div class="viewbar"><h2>Надпись</h2><button class="plain" type="button" id="reset">Сбросить</button></div>
+<div class="lines" id="lines">
+<label>Верхняя строка<input type="text" id="line1" maxlength="38" autocomplete="off" placeholder="Название компании"></label>
+<label>Нижняя строка<input type="text" id="line2" maxlength="38" autocomplete="off" placeholder="Можно оставить пустой"></label>
+</div>
+<label class="check"><input type="checkbox" id="caps" checked> Заглавные буквы</label>
+<div class="divide"></div>
+<h2>Знаки по краям</h2>
+<div class="options">
+<label>Слева<select id="left"></select></label>
+<label>Справа<select id="right"></select></label>
+</div>
+<div class="config" id="imageSettings" hidden>
+<label>Ваш логотип<input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<small>PNG, JPG или WebP до 5 МБ. Лучше всего подойдут простые знаки на прозрачном или светлом фоне.</small>
+<div class="row"><label for="contrast">Порог</label><input id="contrast" type="range" min="10" max="245" value="158"><label class="check"><input id="invert" type="checkbox">Инверсия</label></div>
+</div>
+<div class="config" id="qrSettings" hidden>
+<label>Адрес для QR-кода<input id="url" type="url" maxlength="250" autocapitalize="off" spellcheck="false" placeholder="https://example.ru"></label>
+<small id="qrNote"></small><label class="upload">Прочитать QR с картинки<input type="file" id="readQr" accept="image/png,image/jpeg,image/webp"></label>
+</div>
+{% endif %}
+<div class="notice" role="status" id="warning" aria-live="polite">Загружаю макет…</div>
+<button id="action" class="primary" disabled>Построить 3D-модель</button>
+<button id="cancel" class="plain" hidden>Остановить</button>
+<div id="result" hidden>
+<div class="options"><a class="primary" id="download3mf" download>Скачать 3MF</a><a class="secondary" id="downloadstl" download>Скачать STL</a></div>
+<small id="stats"></small>
+<small>3MF — проект с настройками печати. STL — геометрия для своего профиля. Перед печатью проверьте принтер и материал в слайсере.</small>
+</div>
+<div class="divide"></div>
+<strong>Сменное колесо Ø40 × 20 мм</strong>
+<small>Для роллеров 03 и 04. Корпус печатается отдельно. Файлы создаются в этом браузере и на сервере не сохраняются.</small>
+{% if order_id %}<div class="divide"></div><a href="{% url 'generator' %}">Создать свой роллер →</a>{% endif %}
+</div></section>
+{% endif %}
+</main>
+{% if licenses %}
+<footer><span>Мастерская Поли и Славика</span><button class="plain" id="libs">Библиотеки и шрифты</button></footer>
+<dialog id="large"><div class="dialogBar"><h2>Один оборот</h2><button class="close" aria-label="Закрыть">×</button></div>
+<div class="wide">{% if order_id %}<img src="/cabinet/{{ order_id }}/preview.png" width="3142" height="350" alt="Увеличенный оттиск">{% else %}<canvas id="zoomed" width="3142" height="350"></canvas>{% endif %}</div>
+<p>На телефоне можно прокрутить оттиск в сторону.</p></dialog>
+<dialog id="license"><div class="dialogBar"><h2>Библиотеки и шрифты</h2><button class="close" aria-label="Закрыть">×</button></div><pre>{{ licenses }}</pre></dialog>
+{% if not order_id %}<script src="/roller/qr.js"></script><script src="/roller/editor.js"></script>{% endif %}
+<script src="/cabinet/generator/app.js"></script>
+{% endif %}
+</body></html>
