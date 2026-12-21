@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel auth">
+<span class="over">Личный кабинет</span><h1>{% if signup %}Регистрация{% else %}Вход{% endif %}</h1>
+<p>{% if editor %}После входа вернёмся к вашему макету и оформлению заказа.{% else %}Здесь будут ваши заказы, ответы мастерской и статусы печати.{% endif %}</p>
+<form method="post">{% csrf_token %}
+{{form.non_field_errors}}
+{% for field in form %}<label>{% if field.name == 'username' %}Логин{% else %}{{field.label}}{% endif %}{{ field }}</label>{{field.errors}}
+{% if field.name == 'password1' %}<small>Минимум 8 символов. Используйте буквы и цифры, избегайте совпадения с логином.</small>{% endif %}{% endfor %}
+<button class="primary">{% if signup %}Создать аккаунт{% else %}Войти{% endif %}</button></form>
+<p>{% if signup %}Уже с нами? <a href="/cabinet/enter/{% if editor %}?next=roller{% endif %}">Войти</a>{% else %}Впервые здесь? <a href="/cabinet/register/{% if editor %}?next=roller{% endif %}">Зарегистрироваться</a>{% endif %}</p>
+</section>
+{% endblock %}

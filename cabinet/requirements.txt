@@ -1,0 +1,5 @@
+Django==5.2.20
+gunicorn==25.3.0
+asgiref==3.14.0
+packaging==26.4
+sqlparse==0.6.1

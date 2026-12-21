@@ -1,0 +1,26 @@
+[Unit]
+Description=Мастерская Поли и Славика
+After=network.target
+
+[Service]
+Type=simple
+User=polislava
+Group=polislava
+WorkingDirectory=/opt/polislava
+EnvironmentFile=/etc/polislava.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/polislava/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8795 --timeout 30 --max-requests 1500 --max-requests-jitter 100 cabinet.wsgi:application
+StateDirectory=polislava
+StateDirectoryMode=0700
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+PrivateDevices=true
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
