@@ -1,0 +1,8 @@
+[Unit]
+Description=Подключение HTTPS мастерской после обновления DNS
+After=network-online.target nginx.service
+[Service]
+Type=oneshot
+TimeoutStartSec=220
+WorkingDirectory=/opt/polislava
+ExecStart=/bin/bash deploy/connect.sh

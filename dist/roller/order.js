@@ -1,10 +1,8 @@
 'use strict';
 let token;
 const github=location.hostname.endsWith('.github.io');
-const address=window.workshopHost || '';
 if(github){
-  if(address)location.replace(address+'/roller/');
-  else { $('account').hidden=true; $('action').textContent='Как заказать'; }
+  $('account').hidden=true; $('action').textContent='Как заказать';
 }
 function save(){
   if(!artwork)return;

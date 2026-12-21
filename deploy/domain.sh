@@ -19,7 +19,7 @@ if [ ! -e "$target" ]; then
     printf 'server { listen 80; server_name %s; location ^~ /.well-known/acme-challenge/ { root /var/www/polislava; } location / { return 503; } }\n' "$names" > "$target"
     nginx -t && systemctl reload nginx
 fi
-certbot certonly --webroot -w /var/www/polislava -n --expand --keep-until-expiring --cert-name "$name" "${args[@]}"
+certbot certonly --deploy-hook "systemctl reload nginx" --webroot -w /var/www/polislava -n --expand --keep-until-expiring --cert-name "$name" "${args[@]}"
 sed -i "s/^PS_HOSTS=.*/PS_HOSTS=127.0.0.1,localhost,$name/" /etc/polislava.env
 systemctl restart polislava
 cp "$target" /etc/nginx/polislava.old

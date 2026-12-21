@@ -4,18 +4,14 @@ import { OrbitControls } from './vendor/OrbitControls.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const pages = location.hostname.endsWith('.github.io');
-const origin = pages ? (window.workshopHost || '') : '';
 let live = false, data;
 if (!pages) try {
   const response = await fetch('/cabinet/catalog/', {cache:'no-store'});
   if (response.ok) {data=await response.json();live=true}
 } catch {}
 if (!live) data = await (await fetch('catalog.json', { cache:'no-cache' })).json();
-if (origin) {
-  $('.rollerlink').href=origin+'/roller/';
-  $('.authlink').href=origin+'/cabinet/';
-} else if (!live) $('.authlink').hidden=true;
-if (live || origin) {
+if (!live) $('.authlink').hidden=true;
+if (live) {
   $('#order').hidden=true;$('#vOrder').hidden=false;
 }
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -184,7 +180,7 @@ async function open(i, push = true, media = 0) {
   if (!dlg.open) dlg.showModal();
   if (push) history.replaceState(null, '', '#' + p.id);
   const photo = $('#vPhoto');
-  if(live || origin) $('#vOrder').href=origin+'/cabinet/buy/'+encodeURIComponent(p.id)+'/';
+  if(live) $('#vOrder').href='/cabinet/buy/'+encodeURIComponent(p.id)+'/';
   const pics=p.photos || (p.photo?[p.photo]:[]);
   const gallery=$('#gallery');gallery.replaceChildren();
   const tabs=pics.map((v,k)=>'Фото '+(k+1));

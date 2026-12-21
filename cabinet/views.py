@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib import messages
-from django.contrib.auth import login, logout
+from django.contrib.auth import login, logout, update_session_auth_hash
+from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.core.paginator import Paginator
@@ -49,6 +50,8 @@ def enter(request, signup=False):
     target = "/roller/?order=1" if request.GET.get("next") == "roller" else "/cabinet/"
     import re
     requested = request.GET.get("next","")
+    if requested=="/cabinet/products/":
+        target=requested
     if re.fullmatch(r"/cabinet/buy/[-a-zA-Z0-9_]+/",requested):
         target = requested
     if request.user.is_authenticated:
@@ -149,7 +152,19 @@ def update(request,pk):
     return redirect(f"/cabinet/?q={pk}")
 
 
+@login_required
+@require_http_methods(["GET","POST"])
+def password(request):
+    form = PasswordChangeForm(request.user,request.POST if request.method=="POST" else None)
+    if form.is_valid():
+        update_session_auth_hash(request,form.save())
+        messages.success(request,"Пароль изменён.")
+        return redirect("/cabinet/")
+    return render(request,"password.html",{"form":form})
+
+
 urlpatterns = [
+    path("cabinet/password/",password),
     path("cabinet/catalog/",products.public),
     path("cabinet/photos/<int:pk>/<str:kind>.webp",products.photo),
     path("cabinet/products/",products.products),

@@ -1,0 +1,7 @@
+[Unit]
+Description=Дождаться обновления DNS для мастерской
+[Timer]
+OnActiveSec=20s
+OnUnitInactiveSec=3min
+[Install]
+WantedBy=timers.target

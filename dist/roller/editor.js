@@ -68,14 +68,17 @@ function code(text){
   let u;
   try {u=new URL(text)}catch{}
   if(!u||!['http:','https:'].includes(u.protocol)||!u.hostname||u.username||u.password||/\s/.test(text))throw Error('Укажите полный адрес сайта, например https://example.ru');
-  let qr=QRCode.create(text,{errorCorrectionLevel:'M'});
-  if(qr.version>2)qr=QRCode.create(text,{errorCorrectionLevel:'L'});
+  // Для адреса без пути регистр протокола и домена не меняет назначение.
+  let value=text;
+  if(/^https?:\/\/[a-zA-Z0-9.-]+\/?$/i.test(text))value=text.toUpperCase();
+  let qr=QRCode.create(value,{errorCorrectionLevel:'M'});
+  if(qr.version>1){ const shorter=QRCode.create(value,{errorCorrectionLevel:'L'});if(shorter.version<qr.version)qr=shorter; }
   if(qr.version>2)throw Error('Ссылка слишком длинная для узкого ролика. Нужен короткий адрес без меток.');
-  const n=qr.modules.size, d=n===21?15:13;
+  const n=qr.modules.size, d=n===21?16:13;
   $('qrNote').textContent='Ячейка '+(d/25).toFixed(2).replace('.',',')+' мм. Оставьте чистую бумагу над оттиском и под ним.';
   return {size:(n+8)*d,draw:x=>{
     for(let i=0;i<n;i++)for(let j=0;j<n;j++)
-      if(qr.modules.get(i,j))ctx.fillRect(x+(j+4)*d,Math.floor((H-n*d)/2)+i*d,d,d);
+      if(qr.modules.get(i,j))ctx.fillRect(x+(j+4)*d-1,Math.floor((H-n*d)/2)+i*d,d+2,d);
   }};
 }
 function sign(name,url){

@@ -1,3 +1,5 @@
+@font-face{font-family:Nunito;src:url(roller/regular.ttf) format("truetype");font-weight:400 700;font-display:swap}
+@font-face{font-family:Nunito;src:url(roller/heavy.ttf) format("truetype");font-weight:701 1000;font-display:swap}
 *{box-sizing:border-box}
 :root{
   --bg:#fbf6eb;--card:#fffdf8;--ink:#3f2a20;--soft:#7a5c4a;--line:#eadfcb;
