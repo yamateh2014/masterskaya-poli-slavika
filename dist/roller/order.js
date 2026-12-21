@@ -1,9 +1,5 @@
 'use strict';
 let token;
-const github=location.hostname.endsWith('.github.io');
-if(github){
-  $('account').hidden=true; $('action').textContent='Как заказать';
-}
 function save(){
   if(!artwork)return;
   token ||= crypto.randomUUID();
@@ -11,7 +7,7 @@ function save(){
 }
 window.changed=()=>{token=null};
 async function state(){
-  if(github||location.protocol==='file:')return;
+  if(location.protocol==='file:')return;
   const r=await fetch('/cabinet/state/',{cache:'no-store'});
   if(!r.ok)throw Error();
   return r.json();
@@ -26,7 +22,7 @@ async function checkout(){
     save();$('login').hidden=account.signed;$('purchase').hidden=!account.signed;
     $('error').textContent='';
   }catch{
-    $('error').textContent=github?'На этой витрине доступен просмотр. Приём заказов откроется после подключения домена.':'Нет связи с кабинетом. Попробуйте позже.';
+    $('error').textContent='Нет связи с кабинетом. Попробуйте позже.';
   }
 }
 $('action').onclick=checkout;

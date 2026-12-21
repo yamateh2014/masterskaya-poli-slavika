@@ -3,9 +3,8 @@ import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 
 const $ = (s, el = document) => el.querySelector(s);
-const pages = location.hostname.endsWith('.github.io');
 let live = false, data;
-if (!pages) try {
+try {
   const response = await fetch('/cabinet/catalog/', {cache:'no-store'});
   if (response.ok) {data=await response.json();live=true}
 } catch {}

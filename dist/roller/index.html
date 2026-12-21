@@ -3,6 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Роллер для упаковки • Мастерская Поли и Славика</title>
 <meta name="description" content="Соберите макет роликового штампа с названием компании, логотипом и QR-кодом. Посмотрите оттиск на крафтовой бумаге и оформите заказ.">
+<link rel="canonical" href="https://makershop3d.ru/roller/">
+<meta property="og:url" content="https://makershop3d.ru/roller/">
+<meta property="og:image" content="https://makershop3d.ru/roller/roller.webp">
 <meta name="theme-color" content="#fcf7ed">
 <link rel="stylesheet" href="style.css"></head><body>
 <div class="gingham"></div>
@@ -384,4 +387,4 @@ THE SOFTWARE.
 ```
 </pre></dialog>
 <dialog id="checkout"><div class="dialogBar"><h2>Заказ роллера</h2><button class="close" aria-label="Закрыть">×</button></div><div id="login" hidden><p>Войдите в кабинет, чтобы отправить макет и следить за заказом. Оттиск сохранится в этой вкладке.</p><a id="register" class="primary" href="/cabinet/register/?next=roller">Зарегистрироваться</a><a href="/cabinet/enter/?next=roller">У меня есть аккаунт →</a></div><form id="purchase" hidden><label>Телефон, почта или Telegram<input name="contact" required minlength="3" maxlength="150" placeholder="Чтобы обсудить заказ"></label><label>Количество<input name="count" type="number" min="1" max="999" value="1" required></label><label>Комментарий<textarea name="note" rows="3" maxlength="600" placeholder="Пожелания к цвету и сроку"></textarea></label><button class="primary" id="send">Отправить заказ</button><small>Отправим оттиск и ваши контакты в мастерскую.</small></form><p id="error" role="status" class="error"></p></dialog>
-<script src="../workshop.js"></script><script src="qr.js"></script><script src="editor.js"></script><script src="order.js"></script></body></html>
+<script src="qr.js"></script><script src="editor.js"></script><script src="order.js?v=2"></script></body></html>

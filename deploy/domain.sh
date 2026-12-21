@@ -29,4 +29,12 @@ if ! nginx -t; then
     exit 1
 fi
 systemctl reload nginx
-curl -fsS -o /dev/null "https://$name/cabinet/enter/"
+# После reload старые процессы Nginx ещё могут отдавать прежний сертификат.
+for i in {1..12}; do
+    if curl --resolve "$name:443:127.0.0.1" --max-time 5 -fsS -o /dev/null "https://$name/cabinet/enter/"; then
+        exit 0
+    fi
+    sleep 1
+done
+echo "Не удалось проверить HTTPS после обновления Nginx" >&2
+exit 1
