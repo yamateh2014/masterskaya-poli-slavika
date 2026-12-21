@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="/cabinet/">← Кабинет</a>
+<div class="viewbar heading"><h1>Товары</h1><a class="primary" href="/cabinet/products/new/">＋ Добавить товар</a></div>
+<label>Поиск по названию<input type="search" id="search" placeholder="Например, гуси"></label>
+<div class="products">
+{% for p,data in items %}<a class="productCard" href="/cabinet/products/{{p.id}}/">
+{% if data.thumb %}<img src="{% if data.thumb|first != '/' %}/{% endif %}{{data.thumb}}" alt="" loading="lazy">{% endif %}
+<div><strong>{{p.name}}</strong><br><span>{{p.prices}} ₽</span> {% if not p.visible %}<span class="badge">Скрыт</span>{% endif %}</div>
+<b>Изменить →</b></a>{% endfor %}
+</div><script>
+document.querySelector('#search').oninput = e => document.querySelectorAll('.productCard').forEach(el => {
+ el.hidden = !el.innerText.toLowerCase().includes(e.target.value.toLowerCase().trim()) && !el.textContent.toLowerCase().includes(e.target.value.toLowerCase().trim());
+})
+</script>
+{% endblock %}

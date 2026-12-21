@@ -3,3 +3,5 @@ gunicorn==25.3.0
 asgiref==3.14.0
 packaging==26.4
 sqlparse==0.6.1
+pillow==13.0.0
+pillow-heif==1.9.0

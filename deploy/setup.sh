@@ -17,6 +17,7 @@ test -x .venv/bin/pip || python3 -m venv .venv
 install -m 644 deploy/polislava.service /etc/systemd/system/
 install -m 755 deploy/manage.sh /usr/local/sbin/ps-cabinet
 ps-cabinet migrate --noinput
+ps-cabinet import_catalog
 ps-cabinet check
 systemctl daemon-reload
 systemctl enable polislava

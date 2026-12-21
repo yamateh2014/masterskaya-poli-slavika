@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel auth">
+<a href="/#{{p.slug}}">← К товару</a><h1>Оформить заказ</h1>
+{% if art.thumb %}<img class="original" src="{% if art.thumb|first != '/' %}/{% endif %}{{art.thumb}}" alt="">{% endif %}
+<h2>{{p.name}}</h2>
+<form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{p.revision}}">
+{% if p.large %}<label>Размер<select name="size"><option value="small">S · {{p.price}} ₽</option><option value="large">L · {{p.large}} ₽</option></select></label>{% else %}<p>{{p.price}} ₽ за штуку</p>{% endif %}
+{{form.as_p}}<button class="primary">Отправить заказ</button></form>
+</section>{% endblock %}

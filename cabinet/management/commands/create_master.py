@@ -9,6 +9,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("username")
+        parser.add_argument("--editor", action="store_true")
 
     def handle(self, username, **options):
         if User.objects.filter(username__iexact=username).exists():
@@ -16,5 +17,8 @@ class Command(BaseCommand):
         password = getpass("Пароль: ") if sys.stdin.isatty() else sys.stdin.readline().rstrip()
         if len(password)<18:
             raise CommandError("Нужно минимум 18 символов.")
-        User.objects.create_user(username=username, password=password, is_staff=True)
+        user = User.objects.create_user(username=username, password=password, is_staff=not options["editor"])
+        if options["editor"]:
+            from django.contrib.auth.models import Group
+            user.groups.add(Group.objects.get_or_create(name="Редакторы товаров")[0])
         self.stdout.write("Создан аккаунт мастерской")

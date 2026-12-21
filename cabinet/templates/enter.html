@@ -8,6 +8,6 @@
 {% for field in form %}<label>{% if field.name == 'username' %}Логин{% else %}{{field.label}}{% endif %}{{ field }}</label>{{field.errors}}
 {% if field.name == 'password1' %}<small>Минимум 8 символов. Используйте буквы и цифры, избегайте совпадения с логином.</small>{% endif %}{% endfor %}
 <button class="primary">{% if signup %}Создать аккаунт{% else %}Войти{% endif %}</button></form>
-<p>{% if signup %}Уже с нами? <a href="/cabinet/enter/{% if editor %}?next=roller{% endif %}">Войти</a>{% else %}Впервые здесь? <a href="/cabinet/register/{% if editor %}?next=roller{% endif %}">Зарегистрироваться</a>{% endif %}</p>
+<p>{% if signup %}Уже с нами? <a href="/cabinet/enter/{% if next %}?next={{next|urlencode}}{% endif %}">Войти</a>{% else %}Впервые здесь? <a href="/cabinet/register/{% if next %}?next={{next|urlencode}}{% endif %}">Зарегистрироваться</a>{% endif %}</p>
 </section>
 {% endblock %}

@@ -26,6 +26,10 @@
   <img class="kids" src="img/kids.png" alt="Поля и Славик с гусёнком" width="640" height="427">
 </header>
 
+<section class="workshop">
+<a class="rollerlink" href="roller/"><img src="roller/roller.webp" alt=""><span><b>Роллер для упаковки</b><small>Свой текст, логотип и QR-код</small></span><strong>Создать оттиск →</strong></a>
+<a class="authlink" href="cabinet/">Личный кабинет</a>
+</section>
 <nav class="chips" id="chips" aria-label="Разделы"></nav>
 
 <main id="list"></main>
@@ -62,7 +66,7 @@
     <div class="v-load" id="vLoad"><span></span>Загружаем модель…</div>
     <img id="vPhoto" alt="" hidden>
   </div>
-  <div class="v-foot">
+  <div class="gallery" id="gallery" hidden></div><div class="v-foot">
     <p class="v-hint" id="vHint">Крутите мышью или пальцем, приближайте колёсиком или двумя пальцами</p>
     <div class="v-btns">
       <button class="ghost" id="vPrev" aria-label="Предыдущая">←</button>
@@ -74,6 +78,6 @@
 </dialog>
 
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-<script type="module" src="app.js"></script>
+<script src="workshop.js"></script><script type="module" src="app.js?v=3"></script>
 </body>
 </html>

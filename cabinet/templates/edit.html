@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="/cabinet/products/">← Все товары</a>
+<div class="heading"><h1>{% if item.pk %}Карточка товара{% else %}Новый товар{% endif %}</h1></div>
+<form method="post" class="panel edit" enctype="multipart/form-data">
+{% csrf_token %}<input type="hidden" name="revision" value="{{item.revision}}">{{form.non_field_errors}}
+<div class="editGrid">
+<section><h2>О товаре</h2>
+<label>Название{{form.name}}</label>{{form.name.errors}}
+<label>Раздел{{form.cat}}</label>{{form.cat.errors}}
+<div class="options"><label>Цена, ₽{{form.price}}</label><label>Цена L, ₽{{form.large}}</label></div>
+{{form.price.errors}}{{form.large.errors}}<small>Оставьте второе поле пустым, если размер один.</small>
+<label>Описание{{form.note}}</label>{{form.note.errors}}
+<label class="check">{{form.visible}} Показывать на витрине</label>
+</section>
+<section><h2>Фотографии</h2><p>До 8 фото, по 12 МБ каждое. За один раз до 32 МБ. Подойдут JPG, PNG, WebP и HEIC.</p>
+{% if old %}<div class="photos">{% for pic in old %}<div><a href="{{pic.url}}" target="_blank" rel="noopener"><img src="{{pic.thumb}}" alt="Фото {{forloop.counter}}"></a>
+<label class="check"><input type="radio" name="cover" value="{{pic.id}}" {% if pic.cover %}checked{% endif %}>Обложка</label>
+<label class="check"><input type="checkbox" name="remove" value="{{pic.id}}">Убрать</label></div>{% endfor %}</div>
+{% elif item.thumb %}<img class="original" src="/{{item.thumb}}" alt="Текущая обложка">{% endif %}
+<label class="upload">Добавить фото<input type="file" id="images" name="images" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"></label>
+<div class="photos" id="fresh"></div><label id="coverNew" hidden class="check"><input type="radio" name="cover" value="new">Первое новое фото на обложку</label>
+<p id="alert" role="status"></p>
+{% if item.model %}<small>Модель 3D останется в карточке. Покупатель сможет переключаться между фото и моделью.</small>{% endif %}</section>
+</div>
+<button class="primary" id="save">Сохранить товар</button>
+</form>
+<script>
+const input=document.querySelector('#images'), fresh=document.querySelector('#fresh'), save=document.querySelector('#save')
+input.onchange=()=>{
+ fresh.replaceChildren()
+ document.querySelector('#coverNew').hidden=!input.files.length
+ const files=Array.from(input.files)
+ for(const file of files){
+  const photo=document.createElement('img');photo.src=URL.createObjectURL(file);photo.alt=file.name;fresh.append(photo)
+ }
+ save.disabled=files.length>8||files.some(f=>f.size>12*1024**2)||files.reduce((s,f)=>s+f.size,0)>32*1024**2
+ document.querySelector('#alert').textContent=save.disabled?'Слишком много фото или превышен лимит размера. Выберите меньше файлов.':''
+}
+save.form.onsubmit=()=>{save.textContent='Сохраняем…';save.disabled=true}
+</script>
+{% endblock %}

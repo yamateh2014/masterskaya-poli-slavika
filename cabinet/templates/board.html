@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="viewbar heading"><div><span class="over">{{user.username}}</span><h1>{% if user.is_staff %}Все заказы{% else %}Мои заказы{% endif %}</h1></div><a class="primary" href="/roller/">Создать роллер</a></div>
+<div class="viewbar heading"><div><span class="over">{{user.username}}</span><h1>{% if user.is_staff %}Все заказы{% else %}Мои заказы{% endif %}</h1></div>{% if edit_products %}<a class="primary" href="/cabinet/products/">Товары</a>{% endif %}<a class="primary" href="/roller/">Создать роллер</a></div>
 {% if user.is_staff %}<form class="filter">
 <label>Поиск<input type="search" name="q" value="{{q}}" placeholder="Номер, название, контакт"></label>
 <label>Статус<select name="stage"><option value="">Все статусы</option>{% for key,name in stages %}<option value="{{key}}" {% if key == active %}selected{% endif %}>{{name}}</option>{% endfor %}</select></label>
@@ -9,14 +9,14 @@
 <article class="panel order" id="order-{{order.id}}">
 <div class="viewbar"><strong>№ {{order.id}} · {{order.created|date:"d.m.Y в H:i"}}</strong><span class="badge {{order.stage}}">{{order.get_stage_display}}</span></div>
 <h2>{{order.title}}</h2>
-<a href="/cabinet/{{order.id}}/preview.png" target="_blank" rel="noopener"><img class="imprint" src="/cabinet/{{order.id}}/preview.png" loading="lazy" alt="Увеличить оттиск заказа {{order.id}}"></a>
-<p><strong>Роллер · {{order.count}} шт.</strong> &nbsp; {{order.contact}} {% if user.is_staff %} · {{order.owner.username}}{% endif %}</p>
+{% if order.total %}<p><b>{{order.unit_price}} ₽ × {{order.count}} шт. = {{order.total}} ₽</b></p>{% else %}<a href="/cabinet/{{order.id}}/preview.png" target="_blank" rel="noopener"><img class="imprint" src="/cabinet/{{order.id}}/preview.png" loading="lazy" alt="Увеличить оттиск заказа {{order.id}}"></a>
+{% endif %}<p>{% if not order.total %}<strong>Роллер · {{order.count}} шт.</strong>{% endif %} &nbsp; {{order.contact}} {% if user.is_staff %} · {{order.owner.username}}{% endif %}</p>
 {% if order.note %}<p>{{order.note|linebreaksbr}}</p>{% endif %}
 {% if order.message %}<div class="reply"><b>Ответ мастерской</b><p>{{order.message|linebreaksbr}}</p></div>{% endif %}
 {% if user.is_staff %}<form class="change" method="post" action="/cabinet/{{order.id}}/update/">{% csrf_token %}
 <label>Сообщение клиенту<textarea rows="2" name="message" maxlength="450" placeholder="Например, стоимость и срок изготовления">{{order.message}}</textarea></label>
 <div class="filter"><label>Этап<select name="stage">{% for key,name in stages %}<option value="{{key}}" {% if key == order.stage %}selected{% endif %}>{{name}}</option>{% endfor %}</select></label>
-<button class="secondary">Сохранить</button><a href="/cabinet/{{order.id}}/file/" download>Скачать макет ↓</a></div></form>{% endif %}</article>
+<button class="secondary">Сохранить</button>{% if not order.total %}<a href="/cabinet/{{order.id}}/file/" download>Скачать макет ↓</a>{% endif %}</div></form>{% endif %}</article>
 {% empty %}<div class="panel empty"><h2>{% if q or active %}Заказов по фильтру нет{% else %}Заказов пока нет{% endif %}</h2><p>{% if user.is_staff %}Новые заявки из редактора появятся здесь.{% else %}Добавьте название и знаки по краям, посмотрите оттиск и оформите первый заказ.{% endif %}</p></div>
 {% endfor %}
 {% if page.has_other_pages %}<div class="viewbar">{% if page.has_previous %}<a href="?q={{q|urlencode}}&amp;stage={{active}}&amp;p={{page.previous_page_number}}">← Назад</a>{% endif %}

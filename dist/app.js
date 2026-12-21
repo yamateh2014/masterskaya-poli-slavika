@@ -3,7 +3,23 @@ import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 
 const $ = (s, el = document) => el.querySelector(s);
-const data = await (await fetch('catalog.json', { cache: 'no-cache' })).json();
+const pages = location.hostname.endsWith('.github.io');
+const origin = pages ? (window.workshopHost || '') : '';
+let live = false, data;
+if (!pages) try {
+  const response = await fetch('/cabinet/catalog/', {cache:'no-store'});
+  if (response.ok) {data=await response.json();live=true}
+} catch {}
+if (!live) data = await (await fetch('catalog.json', { cache:'no-cache' })).json();
+if (origin) {
+  $('.rollerlink').href=origin+'/roller/';
+  $('.authlink').href=origin+'/cabinet/';
+} else if (!live) $('.authlink').hidden=true;
+if (live || origin) {
+  $('#order').hidden=true;$('#vOrder').hidden=false;
+}
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+data.categories=data.categories.filter(c=>data.products.some(p=>p.cat===c.id));
 const cats = Object.fromEntries(data.categories.map(c => [c.id, c]));
 const items = data.products;
 
@@ -23,9 +39,9 @@ $('#list').innerHTML = data.categories.map(c => {
   const list = items.filter(p => p.cat === c.id);
   if (!list.length) return '';
   return `<section class="sec" id="cat-${c.id}"><h2><span class="em">${c.emoji}</span>${c.title}</h2><div class="grid">${
-    list.map(p => `<button class="card" data-id="${p.id}" aria-label="${p.name}, ${rub(p.price)}. Открыть в 3D">
+    list.map(p => `<button class="card" data-id="${p.id}" aria-label="${esc(p.name)}, ${rub(p.price)}. Открыть карточку">
       <div class="thumb">${p.thumb ? `<img src="${p.thumb}" alt="" loading="lazy">` : '<i class="ph"></i>'}${p.model ? '<span class="badge">3D</span>' : ''}</div>
-      <div class="info"><b>${p.name}</b>${p.note ? `<small>${p.note}</small>` : ''}<span class="price">${rub(p.price)}</span></div>
+      <div class="info"><b>${esc(p.name)}</b>${p.note ? `<small>${esc(p.note)}</small>` : ''}<span class="price">${rub(p.price)}</span></div>
     </button>`).join('')}</div></section>`;
 }).join('');
 
@@ -156,7 +172,9 @@ function ensureView() {
 function setSpin(v) { spin = v; if (controls) controls.autoRotate = v; $('#vSpin').textContent = v ? 'Пауза' : 'Крутить'; }
 function loop() { raf = requestAnimationFrame(loop); controls.update(); view.renderer.render(view.scene, view.camera); }
 
-async function open(i, push = true) {
+let opened = 0;
+async function open(i, push = true, media = 0) {
+  const sequence = ++opened;
   cur = (i + items.length) % items.length;
   const p = items[cur];
   $('#vTitle').textContent = p.name;
@@ -166,10 +184,20 @@ async function open(i, push = true) {
   if (!dlg.open) dlg.showModal();
   if (push) history.replaceState(null, '', '#' + p.id);
   const photo = $('#vPhoto');
-  if (!p.model) {
+  if(live || origin) $('#vOrder').href=origin+'/cabinet/buy/'+encodeURIComponent(p.id)+'/';
+  const pics=p.photos || (p.photo?[p.photo]:[]);
+  const gallery=$('#gallery');gallery.replaceChildren();
+  const tabs=pics.map((v,k)=>'Фото '+(k+1));
+  if (p.model) tabs.push('3D');
+  gallery.hidden=tabs.length<2;
+  tabs.forEach((v,k)=>{
+    const tab=document.createElement('button');tab.textContent=v;
+    tab.setAttribute('aria-pressed',String(k===media));tab.onclick=()=>open(i,false,k);gallery.append(tab);
+  });
+  if (pics[media]) {
     if (view) { view.renderer.domElement.hidden = true; cancelAnimationFrame(raf); }
-    photo.src = p.photo; photo.alt = p.name; photo.hidden = false;
-    $('#vLoad').hidden = true; $('#vHint').textContent = 'Для этой игрушки пока есть только фото';
+    photo.src = pics[media]; photo.alt = p.name; photo.hidden = false;
+    $('#vLoad').hidden = true; $('#vHint').textContent = p.model?'Нажмите 3D, чтобы покрутить модель':'Фото изделия';
     $('#vSpin').hidden = true;
     return;
   }
@@ -181,14 +209,14 @@ async function open(i, push = true) {
   const want = cur;
   try {
     const model = (await loadModel(p.model)).clone();
-    if (want !== cur) return;
+    if (sequence !== opened || want !== cur || !dlg.open) return;
     const b = $('#vStage').getBoundingClientRect();
     view.renderer.setSize(b.width, b.height, false);
     view.camera.aspect = b.width / b.height;
     const { target, dist } = place(view, model, 1.0);
     controls.target.copy(target); controls.minDistance = dist * 0.25; controls.maxDistance = dist * 2.5;
     controls.update(); setSpin(true);
-  } catch (e) { console.error(e); $('#vHint').textContent = 'Не получилось загрузить модель'; }
+  } catch (e) { if (sequence !== opened) return; console.error(e); $('#vHint').textContent = 'Не получилось загрузить модель'; }
   $('#vLoad').hidden = true;
   cancelAnimationFrame(raf); loop();
 }

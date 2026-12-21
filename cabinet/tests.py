@@ -71,3 +71,41 @@ class Orders(TestCase):
         self.client.post("/cabinet/register/",dict(username="гость", password1=password,password2=password,is_staff="true"))
         self.assertFalse(User.objects.get(username="гость").is_staff)
         self.assertTrue(self.client.get("/cabinet/state/").json()["signed"])
+
+class Catalog(TestCase):
+    def setUp(self):
+        from django.contrib.auth.models import Group
+        self.editor = User.objects.create_user(username="фото")
+        self.editor.groups.add(Group.objects.create(name="Редакторы товаров"))
+        self.customer = User.objects.create_user(username="гость")
+        self.client.force_login(self.editor)
+
+    def test_edit(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from django.conf import settings
+        from .models import Product
+        photo=(settings.BASE.parent/"dist/img/avatar.png").read_bytes()
+        new="/cabinet/products/new/"
+        data={"name":"Гусь","cat":"home","price":"799","visible":"on"}
+        self.assertContains(self.client.post(new,{**data,"images":SimpleUploadedFile("bad.png",b"fake")}),"Не удалось")
+        self.assertEqual(self.client.post(new,{**data,"images":SimpleUploadedFile("real.png",photo)}).status_code,302)
+        item=Product.objects.get()
+        edit=f"/cabinet/products/{item.id}/"
+        catalog="/cabinet/catalog/"
+        picture=self.client.get(catalog).json()["products"][0]["photo"]
+        self.assertEqual(self.client.get(picture)["Content-Type"],"image/webp")
+        self.client.force_login(self.customer)
+        self.assertEqual(self.client.post(edit,data).status_code,404)
+        self.assertEqual(self.client.get(new).status_code,404)
+        self.assertEqual(self.client.get("/cabinet/products/").status_code,404)
+        self.client.post(f"/cabinet/buy/{item.slug}/",dict(token=uuid.uuid4(),revision="1",count=2,contact="@client",price=1))
+        self.assertEqual(Order.objects.get().total,1598)
+        self.client.force_login(self.editor)
+        self.assertNotContains(self.client.get("/cabinet/"),"@client")
+        self.assertEqual(self.client.get(f"/cabinet/{Order.objects.get().id}/file/").status_code,404)
+        data.update(revision="1",price=899,visible="")
+        self.assertEqual(self.client.post(edit,data).status_code,302)
+        self.assertEqual(Order.objects.get().total,1598)
+        self.assertEqual(len(self.client.get(catalog).json()["products"]),0)
+        self.client.logout()
+        self.assertEqual(self.client.get(picture).status_code,404)

@@ -14,6 +14,7 @@ from django.views.decorators.http import require_GET, require_POST, require_http
 
 from .layout import read_layout, preview
 from .models import Order
+from . import products
 
 
 def private(get_response):
@@ -46,6 +47,10 @@ def state(request):
 @require_http_methods(["GET","POST"])
 def enter(request, signup=False):
     target = "/roller/?order=1" if request.GET.get("next") == "roller" else "/cabinet/"
+    import re
+    requested = request.GET.get("next","")
+    if re.fullmatch(r"/cabinet/buy/[-a-zA-Z0-9_]+/",requested):
+        target = requested
     if request.user.is_authenticated:
         return redirect(target)
     data = request.POST if request.method == "POST" else None
@@ -58,7 +63,7 @@ def enter(request, signup=False):
         else:
             login(request, user)
             return redirect(target)
-    return render(request,"enter.html",{"form":form,"signup":signup,"editor":target.startswith("/roller")})
+    return render(request,"enter.html",{"form":form,"signup":signup,"editor":target.startswith("/roller"),"next":requested})
 
 
 @require_POST
@@ -104,13 +109,15 @@ def board(request):
             cond |= Q(id=int(query))
         orders = orders.filter(cond)
     page = Paginator(orders,12).get_page(request.GET.get("p"))
-    return render(request,"board.html",{"page":page,"q":query,"stages":Order.Stage.choices,"active":selected})
+    return render(request,"board.html",{"edit_products":products.can_edit(request.user),"page":page,"q":query,"stages":Order.Stage.choices,"active":selected})
 
 
 @require_GET
 @login_required
 def picture(request,pk):
     order = get_object_or_404(accessible(request.user),pk=pk)
+    if not order.layout:
+        raise Http404
     return HttpResponse(preview(order.layout),content_type="image/png")
 
 
@@ -120,6 +127,8 @@ def export(request,pk):
     if not request.user.is_staff:
         raise Http404
     order = get_object_or_404(Order,pk=pk)
+    if not order.layout:
+        raise Http404
     response = JsonResponse({**order.layout,"order":order.pk})
     response["Content-Disposition"] = f'attachment; filename="order-{order.pk}.json"'
     return response
@@ -141,6 +150,12 @@ def update(request,pk):
 
 
 urlpatterns = [
+    path("cabinet/catalog/",products.public),
+    path("cabinet/photos/<int:pk>/<str:kind>.webp",products.photo),
+    path("cabinet/products/",products.products),
+    path("cabinet/products/new/",products.edit),
+    path("cabinet/products/<int:pk>/",products.edit),
+    path("cabinet/buy/<slug:slug>/",products.toy),
     path("cabinet/",board), path("cabinet/state/",state),
     path("cabinet/enter/",enter),path("cabinet/register/",enter,{"signup":True}),
     path("cabinet/leave/",leave),path("cabinet/order/",buy),
