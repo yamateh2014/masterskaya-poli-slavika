@@ -93,8 +93,8 @@ dialog::backdrop{background:#2a1a10aa;backdrop-filter:blur(3px)}
 
 .workshop{max-width:1180px;margin:12px auto;padding:0 24px;display:flex;align-items:center;gap:24px}
 .rollerlink,.authlink{font-weight:900;display:flex;text-decoration:none;color:var(--ink);align-items:center}
-.rollerlink{flex:1;background:#f8e6bf;border-radius:22px;gap:16px;overflow:hidden;padding-right:24px}
-.rollerlink img{width:180px}.rollerlink span{flex:1;line-height:1.2}.rollerlink b{display:block;font-size:21px}
+.rollerlink{flex:1;isolation:isolate;background:linear-gradient(105deg,#fff8eb,#f8e6bf 50%);border-radius:22px;gap:16px;overflow:hidden;padding-right:24px}
+.rollerlink img{width:180px;mix-blend-mode:multiply}.rollerlink span{flex:1;line-height:1.2}.rollerlink b{display:block;font-size:21px}
 .rollerlink small{font-size:15px;font-weight:600}.rollerlink strong,.authlink{color:#94351e}
 .authlink{border:2px solid #e7d6bc;border-radius:26px;padding:12px 20px;justify-content:center}
 .rollerlink:hover,.authlink:hover{box-shadow:0 3px 8px #50261119}
@@ -105,7 +105,11 @@ dialog::backdrop{background:#2a1a10aa;backdrop-filter:blur(3px)}
 .v-note{max-height:17dvh;overflow:auto;white-space:pre-line}.v-head h2,.v-note,.info{overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:850px){.workshop{flex-wrap:wrap;gap:9px;padding:0 14px}.rollerlink{flex:auto;width:100%;gap:10px;padding:10px}.rollerlink img{width:26%;border-radius:14px}.authlink{width:100%;padding:8px}.rollerlink b{font-size:17px}.rollerlink small,.rollerlink strong{font-size:13px}.rollerlink strong{max-width:84px}}
-@media(max-width:520px){.v-head{flex-wrap:wrap-reverse}.v-right{width:100%;justify-content:space-between}.v-foot .v-btns{width:100%;flex-wrap:wrap;justify-content:center}}
+@media(max-width:520px){
+.rollerlink{display:grid;grid-template-columns:36% minmax(0,1fr);gap:5px 12px}
+.rollerlink img{grid-row:1/3;width:100%}
+.rollerlink strong{max-width:none}
+.v-head{flex-wrap:wrap-reverse}.v-right{width:100%;justify-content:space-between}.v-foot .v-btns{width:100%;flex-wrap:wrap;justify-content:center}}
 .v-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .v-actions .edit{font-weight:900;color:#205381;font-size:15px;text-decoration:none;padding:6px 12px;border-radius:20px;background:#d9e8f7}
 .v-actions .edit:hover{text-decoration:underline}

@@ -5,24 +5,32 @@
 <meta name="description" content="Соберите макет роликового штампа с названием компании, логотипом и QR-кодом. Посмотрите оттиск на крафтовой бумаге и оформите заказ.">
 <link rel="canonical" href="https://makershop3d.ru/roller/">
 <meta property="og:url" content="https://makershop3d.ru/roller/">
-<meta property="og:image" content="https://makershop3d.ru/roller/roller.webp">
+<meta property="og:image" content="https://makershop3d.ru/roller/roller.webp?v=05">
+<meta property="og:image:alt" content="Роллер 05 со сменным барабаном и защитной крышкой">
 <meta name="theme-color" content="#fcf7ed">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css?v=05"></head><body>
 <div class="gingham"></div>
 <header><a class="brand" href="../"><img src="../img/avatar.png" height="55" width="55" alt=""><span>Мастерская<br><b>Поли и Славика</b></span></a>
 <a id="account" href="../cabinet/">Личный кабинет</a></header>
 <main><div class="intro"><span class="over">Печать на упаковке</span><h1>Роллер для упаковки</h1></div>
 <section class="layout"><div class="left">
 <div class="paper">
-<div class="product"><img src="roller.webp" alt="Роликовый штамп мастерской со сменным барабаном">
-<span class="sample">Образец мастерской</span></div>
+<div class="product" role="group" aria-label="Роллер 05 в разных ракурсах">
+<span class="sample">Роллер 05</span>
+<input id="roller-open" type="radio" name="roller-view" checked><label for="roller-open">Общий вид</label>
+<img src="roller.webp?v=05" alt="Роллер 05 со сменным барабаном и снятой защитной крышкой" width="1640" height="690">
+<input id="roller-closed" type="radio" name="roller-view"><label for="roller-closed">С крышкой</label>
+<img src="roller-05-closed.webp" alt="Защитная крышка надета на вилку и закрывает барабан" width="1500" height="640">
+<input id="roller-axle" type="radio" name="roller-view"><label for="roller-axle">Крепление</label>
+<img src="roller-05-axle.webp" alt="Барабан, вилка и съёмная пластиковая ось с защёлкой" width="1500" height="940">
+</div>
 <div class="view">
 <div class="viewbar"><h2>Ваш оттиск</h2><button class="plain" id="zoom">Увеличить ↗</button></div>
 <div class="paperRoll"><canvas id="preview" width="3142" height="350" aria-label="Макет оттиска в натуральных пропорциях"></canvas></div>
 <div class="measure"><span>Один оборот · 125,7 мм</span></div>
 </div></div>
 <div class="tone"><span>Цвет для примера</span><div id="colors" role="group" aria-label="Цвет оттиска"></div><button id="surface" class="plain">На белой бумаге</button></div>
-<div class="note"><strong>Как это работает</strong><p>Проведите роллером по коробке или пакету. За каждый оборот рисунок повторяется один раз. Фактура бумаги влияет на чёткость краёв.</p></div>
+<div class="note"><strong>Как это работает</strong><p>Снимите крышку и проведите роллером по коробке или пакету. За каждый оборот рисунок повторяется один раз. Чтобы сменить барабан, сожмите кончики пластиковой оси и вытяните её за головку.</p></div>
 </div>
 <div class="panel">
 

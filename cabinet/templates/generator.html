@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if order_id %}Роллер № {{ order_id }}{% else %}Свой роллер{% endif %} · Мастерская Поли и Славика</title>
-<link rel="stylesheet" href="/roller/style.css">
+<link rel="stylesheet" href="/roller/style.css?v=05">
 <style>
 .paperRoll img,.wide img{display:block;width:100%;height:auto}
 .wide img{min-width:890px}
@@ -28,8 +28,15 @@
 {% else %}
 <section class="layout"><div class="left">
 <div class="paper">
-<div class="product"><img src="/roller/roller.webp" alt="Роликовый штамп мастерской со сменным барабаном">
-<span class="sample">Образец мастерской</span></div>
+<div class="product" role="group" aria-label="Роллер 05 в разных ракурсах">
+<span class="sample">Роллер 05</span>
+<input id="roller-open" type="radio" name="roller-view" checked><label for="roller-open">Общий вид</label>
+<img src="/roller/roller.webp?v=05" alt="Роллер 05 со сменным барабаном и снятой защитной крышкой" width="1640" height="690">
+<input id="roller-closed" type="radio" name="roller-view"><label for="roller-closed">С крышкой</label>
+<img src="/roller/roller-05-closed.webp" alt="Защитная крышка надета на вилку и закрывает барабан" width="1500" height="640">
+<input id="roller-axle" type="radio" name="roller-view"><label for="roller-axle">Крепление</label>
+<img src="/roller/roller-05-axle.webp" alt="Барабан, вилка и съёмная пластиковая ось с защёлкой" width="1500" height="940">
+</div>
 <div class="view">
 <div class="viewbar"><h2>{% if order_id %}Оттиск из заказа{% else %}Ваш оттиск{% endif %}</h2><button class="plain" id="zoom">Увеличить ↗</button></div>
 <div class="paperRoll">
@@ -78,7 +85,7 @@
 </div>
 <div class="divide"></div>
 <strong>Сменное колесо Ø40 × 20 мм</strong>
-<small>Для роллеров 03 и 04. Корпус печатается отдельно. Файлы создаются в этом браузере и на сервере не сохраняются.</small>
+<small>Для роллеров 03, 04 и 05. Корпус печатается отдельно. Файлы создаются в этом браузере и на сервере не сохраняются.</small>
 {% if order_id %}<div class="divide"></div><a href="{% url 'generator' %}">Создать свой роллер →</a>{% endif %}
 </div></section>
 {% endif %}
