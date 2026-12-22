@@ -15,7 +15,7 @@ from django.views.decorators.http import require_GET, require_POST, require_http
 
 from .layout import read_layout, preview
 from .models import Order
-from . import generator, products
+from . import categories, generator, products
 
 
 def private(get_response):
@@ -50,7 +50,7 @@ def enter(request, signup=False):
     target = "/roller/?order=1" if request.GET.get("next") == "roller" else "/cabinet/"
     import re
     requested = request.GET.get("next","")
-    if requested == "/cabinet/products/" or re.fullmatch(r"/cabinet/(?:[0-9]{1,18}/)?generator/", requested):
+    if requested in ("/cabinet/products/", "/cabinet/categories/") or re.fullmatch(r"/cabinet/(?:[0-9]{1,18}/)?generator/", requested):
         target=requested
     if re.fullmatch(r"/cabinet/buy/[-a-zA-Z0-9_]+/",requested):
         target = requested
@@ -170,6 +170,9 @@ urlpatterns = [
     path("cabinet/generator/worker.js", generator.script, {"worker": True}),
     path("cabinet/password/",password),
     path("cabinet/catalog/",products.public),
+    path("cabinet/categories/", categories.manage, name="categories"),
+    path("cabinet/categories/<slug:pk>/", categories.manage, name="edit_category"),
+    path("cabinet/categories/<slug:pk>/change/", categories.change, name="change_category"),
     path("cabinet/photos/<int:pk>/<str:kind>.webp",products.photo),
     path("cabinet/products/",products.products),
     path("cabinet/products/new/",products.edit),

@@ -14,11 +14,10 @@ from django.views.decorators.http import require_GET, require_http_methods
 from PIL import Image,ImageOps
 from pillow_heif import register_heif_opener
 
-from .models import Product, Photo, Order
+from .models import Category, Product, Photo, Order
 
 register_heif_opener()
 catalog = json.loads((Path(__file__).parent.parent/"dist/catalog.json").read_text())
-choices = [(c["id"],c["title"]) for c in catalog["categories"]]
 
 
 def can_edit(user):
@@ -39,7 +38,7 @@ def listing(p):
     photos = list(p.gallery.all())
     urls = [f.url for f in photos] + ([p.photo] if p.photo else [])
     thumb = photos[0].thumb if photos else p.thumb
-    return dict(id=p.slug,cat=p.cat,name=p.name,note=p.note,price=p.prices,model=p.model,thumb=thumb,
+    return dict(id=p.slug,cat=p.cat_id,name=p.name,note=p.note,price=p.prices,model=p.model,thumb=thumb,
                 photo=urls[0] if urls else "",photos=urls)
 
 
@@ -52,12 +51,17 @@ def with_photos(q):
 def public(request):
     manage = can_edit(request.user)
     items = []
-    for p in with_photos(Product.objects.filter(visible=True).order_by("id")):
+    for p in with_photos(Product.objects.filter(visible=True, cat__visible=True).order_by("cat__position", "cat_id", "id")):
         data = listing(p)
         if manage:
             data["edit"] = f"/cabinet/products/{p.id}/"
         items.append(data)
-    return JsonResponse({**catalog,"products":items})
+    categories = Category.objects.filter(visible=True, pk__in={item["cat"] for item in items})
+    result = {"contacts": catalog.get("contacts", []), "products": items,
+              "categories": list(categories.values("id", "title", "emoji"))}
+    if manage:
+        result["manage_categories"] = "/cabinet/categories/"
+    return JsonResponse(result)
 
 
 @require_GET
@@ -65,14 +69,15 @@ def photo(request,pk,kind):
     field = {"full":"image","thumb":"small"}.get(kind)
     if not field:
         raise Http404
-    item = get_object_or_404(Photo.objects.only(field,"product__visible").select_related("product"),pk=pk)
-    if not item.product.visible and not can_edit(request.user):
+    item = get_object_or_404(Photo.objects.only(field,"product__visible","product__cat__visible")
+                             .select_related("product__cat"),pk=pk)
+    if not (item.product.visible and item.product.cat.visible) and not can_edit(request.user):
         raise Http404
     return HttpResponse(bytes(getattr(item,field)),content_type="image/webp")
 
 
 class Details(forms.ModelForm):
-    cat = forms.ChoiceField(label="Раздел",choices=choices)
+    cat = forms.ModelChoiceField(label="Раздел", queryset=Category.objects.all(), empty_label="Выберите раздел")
     price = forms.IntegerField(label="Цена, ₽",min_value=1,max_value=9999999)
     large = forms.IntegerField(label="Цена размера L, ₽",min_value=1,max_value=9999999,required=False)
     class Meta:
@@ -103,14 +108,17 @@ def convert(file):
 @editor
 @require_GET
 def products(request):
-    items = with_photos(Product.objects.order_by("-id"))
-    return render(request,"products.html",{"items":[(p,listing(p)) for p in items]})
+    items = with_photos(Product.objects.select_related("cat").order_by("-id"))
+    return render(request,"products.html",{"items":[(p,listing(p)) for p in items],
+                  "categories":Category.objects.all(),"active":request.GET.get("cat","")})
 
 
 @editor
 @require_http_methods(["GET","POST"])
 def edit(request,pk=None):
-    item = get_object_or_404(Product,pk=pk) if pk else Product(slug=uuid.uuid4().hex)
+    item = get_object_or_404(Product.objects.select_related("cat"),pk=pk) if pk else Product(slug=uuid.uuid4().hex)
+    if not pk and request.GET.get("cat"):
+        item.cat_id = request.GET["cat"]
     form = Details(request.POST if request.method=="POST" else None,instance=item)
     old = list(item.gallery.defer("image","small")) if pk else []
     if form.is_valid():
@@ -124,6 +132,8 @@ def edit(request,pk=None):
                 raise ValueError("Добавьте фото или сохраните товар скрытым.")
             photos = [convert(f) for f in files]
             with transaction.atomic():
+                if not Category.objects.filter(pk=item.cat_id).exists():
+                    raise ValueError("Раздел уже удалили. Выберите другой.")
                 if pk and str(Product.objects.get(pk=pk).revision)!=request.POST.get("revision"):
                     raise ValueError("Карточку уже меняли. Обновите страницу перед сохранением.")
                 item.revision += 1
@@ -140,7 +150,10 @@ def edit(request,pk=None):
                         first=photos[0]
                     item.gallery.update(cover=False)
                     item.gallery.filter(pk=(first or all_pics[0]).pk).update(cover=True)
-            messages.success(request,"Карточка сохранена. "+("Товар виден покупателям." if item.visible else "Товар скрыт."))
+            status = "Товар скрыт."
+            if item.visible:
+                status = "Товар виден покупателям." if item.cat.visible else "Раздел скрыт, покупатели пока не видят товар."
+            messages.success(request,"Карточка сохранена. "+status)
             return redirect("/cabinet/products/")
         except ValueError as exc:
             form.add_error(None,str(exc))
@@ -159,7 +172,7 @@ class ToyOrder(forms.ModelForm):
 @login_required
 @require_http_methods(["GET","POST"])
 def toy(request,slug):
-    p=get_object_or_404(Product,slug=slug,visible=True)
+    p=get_object_or_404(Product,slug=slug,visible=True,cat__visible=True)
     form=ToyOrder(request.POST if request.method=="POST" else None,initial={"token":uuid.uuid4()})
     large=request.POST.get("size")=="large" and p.large
     if form.is_valid():

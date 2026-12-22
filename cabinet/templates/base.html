@@ -1,11 +1,12 @@
 <!doctype html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Личный кабинет • Мастерская Поли и Славика</title>
-<link rel="stylesheet" href="/roller/style.css"></head><body>
+<link rel="stylesheet" href="/roller/style.css?v=06">
+{% block head %}{% endblock %}</head><body>
 <div class="gingham"></div>
 <header><a class="brand" href="/"><img src="/img/avatar.png" alt="" width="55" height="55"><span>Мастерская<br><b>Поли и Славика</b></span></a>
 {% if user.is_authenticated %}<form action="/cabinet/leave/" method="post">{% csrf_token %}<button class="plain">Выйти</button></form>{% else %}<a href="/roller/">К редактору</a>{% endif %}</header>
-<main class="cabinet">
-{% for message in messages %}<p role="status" class="flash">{{ message }}</p>{% endfor %}
+<main class="cabinet" id="content">
+{% for message in messages %}<p role="status" class="flash {{message.tags}}">{{ message }}</p>{% endfor %}
 {% block content %}{% endblock %}
 </main></body></html>

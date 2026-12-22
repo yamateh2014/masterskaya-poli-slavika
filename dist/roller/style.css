@@ -79,3 +79,6 @@ h2{font-size:21px}.options{gap:10px}.productCard{gap:10px}.productCard img{width
 .productCard b{max-width:76px}.heading .primary{padding:12px;font-size:15px}.editGrid{gap:20px}
 footer{flex-wrap:wrap}.filter label{min-width:120px}.filter .secondary{font-size:15px}.filter a{font-size:14px}.left .tone{gap:10px}}
 @media(max-width:490px){.tone>span{display:none}.panel{padding:17px}.productCard b{font-size:12px}.editGrid .options label{font-size:13px}.view .viewbar{margin-bottom:10px}.layout h2{font-size:20px}.auth h1{font-size:29px}#colors{gap:6px}}
+.flash.error{background:#ffeadf;color:#962b1c}
+.cabinet .filter label,.productCard div{min-width:0}
+.cabinet .filter label{flex-basis:190px}

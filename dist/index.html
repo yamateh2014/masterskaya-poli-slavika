@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://makershop3d.ru/">
 <meta property="og:image" content="https://makershop3d.ru/img/avatar.png">
 <link rel="preload" as="font" type="font/ttf" href="roller/heavy.ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="stripe"></div>
@@ -28,9 +28,16 @@
 
 <section class="workshop">
 <a class="rollerlink" href="roller/"><img src="roller/roller.webp?v=05" alt="Роллер 05 со снятой защитной крышкой"><span><b>Роллер 05 для упаковки</b><small>Свой текст, логотип и QR-код</small></span><strong>Создать оттиск →</strong></a>
-<a class="authlink" href="cabinet/" hidden>Личный кабинет</a>
+<div class="cabinetLinks"><a class="authlink" href="cabinet/" hidden>Личный кабинет</a>
+<a id="manageCategories" href="/cabinet/categories/" hidden>Изменить разделы</a></div>
 </section>
-<nav class="chips" id="chips" aria-label="Разделы"></nav>
+<nav class="catalogNav" aria-label="Разделы" hidden>
+  <div class="chipRow">
+    <div class="chips" id="chips"></div>
+    <button id="allSections" aria-expanded="false" aria-controls="sectionMenu" hidden>Все <span aria-hidden="true">⌄</span></button>
+  </div>
+  <div class="chips" id="sectionMenu" hidden></div>
+</nav>
 
 <main id="list"></main>
 
@@ -78,6 +85,6 @@
 </dialog>
 
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-<script type="module" src="app.js?v=5"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>

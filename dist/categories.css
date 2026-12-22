@@ -1,0 +1,44 @@
+.sections{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
+.sections>.panel{min-width:0;padding:20px;scroll-margin-top:16px}
+.sections .viewbar a,.sectionTools a{font-size:14px;white-space:nowrap}
+.sectionList>p{font-size:14px;margin:10px 0 16px}
+.sectionList article{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:14px 0;border-top:1px solid var(--line);scroll-margin-top:28vh}
+.sectionList article:last-child{padding-bottom:4px}
+.sectionName{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:12px;color:var(--ink);font-size:17px}
+.sectionName .icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:-20px;background:#faf3e6;border-radius:14px;font-size:23px;overflow:hidden}
+.current .sectionName,.sectionList article:target .sectionName{color:var(--red)}
+.current .icon,.sectionList article:target .icon{background:#ffdf92}
+.sectionMeta{grid-row:2;margin:3px 0 0 56px;display:flex;align-items:center;gap:3px 10px;flex-wrap:wrap;font-size:13px}
+.sectionMeta span{color:var(--muted)}
+.sectionTools{grid-area:1/2/3/3;text-align:center;display:flex;gap:14px;align-items:center}
+.sectionTools form{display:flex;gap:5px}
+.sectionTools button,.icons button{display:grid;place-items:center;width:36px;height:38px;border-radius:12px;background:#f8f2e8;color:var(--ink);font-size:20px;padding:0}
+.sectionTools button:disabled{opacity:.3}
+.sectionTools button:enabled:hover,.icons button:hover{background:#f8eaca}
+.sectionForm .fields{display:grid;grid-template-columns:63px minmax(0,1fr);gap:10px}
+.sectionForm #id_emoji{padding-inline:3px;text-align:center}
+.icons{display:grid;margin-top:12px;gap:4px;grid-template-columns:repeat(auto-fit,minmax(36px,1fr))}
+.icons button{width:100%;background:#faf5eb}
+.icons button[aria-pressed=true]{background:#ffebb9;box-shadow:inset 0 0 0 2px var(--red)}
+.sectionForm .primary{width:100%;margin-top:20px}
+.links,.moves,.remove{padding-top:14px;border-top:1px solid var(--line);margin-top:16px}
+.sectionForm summary{font-weight:900;color:var(--blue);cursor:pointer}
+.remove summary,.remove button{color:var(--red);font-size:14px}
+.goods{max-height:min(37vh,320px);overflow-y:auto;overscroll-behavior:contain}
+.goods label{padding:9px 0;margin:0;border-bottom:1px solid var(--line);font-size:14px;font-weight:800;cursor:pointer}
+.goods small{margin:0;font-size:13px;font-weight:600}
+@media(max-width:980px){
+  .sectionTools{flex-direction:column;gap:4px}
+  .sectionTools button{width:40px;height:40px}
+}
+@media(max-width:850px){
+  .sections{grid-template-columns:1fr}
+  .sections>.panel{padding:16px}
+  .sectionForm{scroll-margin:20px}
+}
+@media(max-width:460px){
+  .sectionName{grid-template-columns:32px minmax(0,1fr);font-size:16px;gap:8px}
+  .sectionName .icon{width:32px;height:36px;font-size:20px;border-radius:10px}
+  .sectionMeta{margin-left:40px}
+  .sectionList h2{font-size:18px}
+}

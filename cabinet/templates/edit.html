@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="viewbar"><a href="/cabinet/products/">← Все товары</a>
-{% if item.pk and item.visible %}<a href="/#{{item.slug}}" target="_blank" rel="noopener">На витрине ↗</a>{% endif %}</div>
+{% if item.pk and item.visible and item.cat.visible %}<a href="/#{{item.slug}}" target="_blank" rel="noopener">На витрине ↗</a>{% endif %}</div>
 <div class="heading"><h1>{% if item.pk %}Карточка товара{% else %}Новый товар{% endif %}</h1></div>
 <form method="post" class="panel edit" enctype="multipart/form-data">
 {% csrf_token %}<input type="hidden" name="revision" value="{{item.revision}}">{{form.non_field_errors}}
@@ -9,6 +9,7 @@
 <section><h2>О товаре</h2>
 <label>Название{{form.name}}</label>{{form.name.errors}}
 <label>Раздел{{form.cat}}</label>{{form.cat.errors}}
+<small><a id="manageSections" href="{% url 'categories' %}#form" target="_blank" rel="noopener">Добавить или изменить раздел ↗</a></small>
 <div class="options"><label>Цена, ₽{{form.price}}</label><label>Цена L, ₽{{form.large}}</label></div>
 {{form.price.errors}}{{form.large.errors}}<small>Оставьте второе поле пустым, если размер один.</small>
 <label>Описание{{form.note}}</label>{{form.note.errors}}
@@ -28,6 +29,21 @@
 </form>
 <script>
 const input=document.querySelector('#images'), fresh=document.querySelector('#fresh'), save=document.querySelector('#save')
+const category=document.getElementById('id_cat')
+async function reloadCategories(){
+ try {
+  const res=await fetch('/cabinet/categories/?choices=1',{cache:'no-store'})
+  if(!res.ok || res.redirected)return
+  const options=await res.json(), current=category.value
+  category.replaceChildren(new Option('Выберите раздел',''),...options.map(c=>new Option(c.title,c.id)))
+  category.value=options.some(c=>c.id===current)?current:''
+ } catch {}
+}
+if('BroadcastChannel' in window){
+ const updates=new BroadcastChannel('catalog-sections')
+ updates.onmessage=reloadCategories
+}
+document.querySelector('#manageSections').onclick=()=>window.addEventListener('focus',reloadCategories,{once:true})
 input.onchange=()=>{
  fresh.replaceChildren()
  document.querySelector('#coverNew').hidden=!input.files.length

@@ -1,17 +1,31 @@
 {% extends 'base.html' %}
 {% block content %}
-<a href="/cabinet/">← Кабинет</a>
-<div class="viewbar heading"><h1>Товары</h1><a class="primary" href="/cabinet/products/new/">＋ Добавить товар</a></div>
+<div class="viewbar"><a href="/cabinet/">← Кабинет</a><a href="{% url 'categories' %}">Разделы →</a></div>
+<div class="viewbar heading"><h1>Товары</h1><a class="primary" id="newProduct" href="/cabinet/products/new/">＋ Добавить товар</a></div>
+<div class="filter">
 <label>Поиск по названию<input type="search" id="search" placeholder="Например, гуси"></label>
+<label>Раздел<select id="section"><option value="">Все разделы</option>
+{% for c in categories %}<option value="{{c.id}}" {% if c.id == active %}selected{% endif %}>{{c}}</option>{% endfor %}
+</select></label></div>
 <div class="products">
-{% for p,data in items %}<a class="productCard" href="/cabinet/products/{{p.id}}/">
+{% for p,data in items %}<a class="productCard" data-category="{{p.cat_id}}" href="/cabinet/products/{{p.id}}/">
 {% if data.thumb %}<img src="{% if data.thumb|first != '/' %}/{% endif %}{{data.thumb}}" alt="" loading="lazy">{% endif %}
-<div><strong>{{p.name}}</strong><br><span>{{p.prices}} ₽</span> {% if not p.visible %}<span class="badge">Скрыт</span>{% endif %}</div>
+<div><strong>{{p.name}}</strong><br><span>{{p.prices}} ₽</span> {% if not p.visible %}<span class="badge">Скрыт</span>{% endif %}<small>{{p.cat}}</small></div>
 <b>Изменить →</b></a>{% endfor %}
+<p id="noProducts" hidden>Товаров по этому фильтру пока нет.</p>
 </div><script>
-document.querySelector('#search').oninput = e => document.querySelectorAll('.productCard').forEach(el => {
- const clean=t=>t.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
- el.hidden = !clean(el.textContent).includes(clean(e.target.value));
-})
+const section=document.querySelector('#section'), search=document.querySelector('#search')
+const clean=t=>t.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
+function filter(){
+ let shown=0
+ for(const el of document.querySelectorAll('.productCard')){
+  el.hidden=(section.value && section.value!==el.dataset.category) || !clean(el.querySelector('strong').textContent).includes(clean(search.value))
+  if(!el.hidden)shown++
+ }
+ document.querySelector('#noProducts').hidden=shown>0
+ document.querySelector('#newProduct').href='/cabinet/products/new/'+(section.value?'?cat='+encodeURIComponent(section.value):'')
+}
+search.oninput=section.onchange=filter
+filter()
 </script>
 {% endblock %}

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block content %}<a href="/cabinet/password/">Сменить пароль</a>
-<div class="viewbar heading"><div><span class="over">{{user.username}}</span><h1>{% if user.is_staff %}Все заказы{% else %}Мои заказы{% endif %}</h1></div>{% if edit_products %}<a class="primary" href="/cabinet/products/">Товары</a>{% endif %}
+<div class="viewbar heading"><div><span class="over">{{user.username}}</span><h1>{% if user.is_staff %}Все заказы{% else %}Мои заказы{% endif %}</h1></div>{% if edit_products %}<a class="primary" href="/cabinet/products/">Товары</a><a class="primary" href="{% url 'categories' %}">Разделы</a>{% endif %}
 {% if user.is_staff %}<a class="primary" href="{% url 'generator' %}">Создать свой роллер</a>
 {% else %}<a class="primary" href="/roller/">Создать роллер</a>{% endif %}</div>
 {% if user.is_staff %}<form class="filter">

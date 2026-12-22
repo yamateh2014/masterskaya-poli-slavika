@@ -15,6 +15,7 @@ if (!live && ['makershop3d.ru','www.makershop3d.ru'].includes(location.hostname)
 }
 if (!live) data = await (await fetch('catalog.json', { cache:'no-cache' })).json();
 $('.authlink').hidden=!live;
+$('#manageCategories').hidden=!data.manage_categories;
 if (live) {
   $('#order').hidden=true;$('#vOrder').hidden=false;
 }
@@ -34,25 +35,52 @@ if (links.length) {
 
 /* ---------- каталог ---------- */
 const rub = p => `${p} ₽`;
-$('#chips').innerHTML = data.categories.map(c => `<a href="#cat-${c.id}">${c.emoji} ${c.title}</a>`).join('');
+const nav = $('.catalogNav'), chips = $('#chips'), all = $('#allSections'), menu = $('#sectionMenu');
+nav.hidden = !data.categories.length;
+const chipMarkup = data.categories.map(c => `<a href="#cat-${esc(c.id)}">${esc(c.emoji)} ${esc(c.title)}</a>`).join('');
+chips.innerHTML = menu.innerHTML = chipMarkup;
 $('#list').innerHTML = data.categories.map(c => {
   const list = items.filter(p => p.cat === c.id);
   if (!list.length) return '';
-  return `<section class="sec" id="cat-${c.id}"><h2><span class="em">${c.emoji}</span>${c.title}</h2><div class="grid">${
+  return `<section class="sec" id="cat-${esc(c.id)}"><h2>${c.emoji ? `<span class="em">${esc(c.emoji)}</span>` : ''}<span>${esc(c.title)}</span></h2><div class="grid">${
     list.map(p => `<button class="card" data-id="${p.id}" aria-label="${esc(p.name)}, ${rub(p.price)}. Открыть карточку">
       <div class="thumb">${p.thumb ? `<img src="${p.thumb}" alt="" loading="lazy">` : '<i class="ph"></i>'}${p.model ? '<span class="badge">3D</span>' : ''}</div>
       <div class="info"><b>${esc(p.name)}</b>${p.note ? `<small>${esc(p.note)}</small>` : ''}<span class="price">${rub(p.price)}</span></div>
     </button>`).join('')}</div></section>`;
-}).join('');
+}).join('') || 'Скоро здесь появятся товары.';
 
-// подсветка раздела при прокрутке
+// На узком экране и в длинном каталоге можно раскрыть сразу все разделы.
+function showMenu(open) {
+  menu.hidden = !open;
+  all.setAttribute('aria-expanded', String(open));
+}
+function centerChip(a) {
+  if (a) chips.scrollLeft = a.offsetLeft + (a.offsetWidth - chips.clientWidth) / 2;
+}
+function fitMenu() {
+  const width = $('.chipRow').clientWidth;
+  all.hidden = chips.scrollWidth <= width + 1;
+  if (all.hidden) showMenu(false);
+  centerChip(chips.querySelector('.on'));
+}
+all.onclick = () => showMenu(menu.hidden);
+nav.addEventListener('click', e => { if (e.target.closest('a')) showMenu(false); });
+document.addEventListener('click', e => { if (!nav.contains(e.target)) showMenu(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !menu.hidden) { showMenu(false); all.focus(); }
+});
+nav.addEventListener('focusout', e => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) showMenu(false); });
+new ResizeObserver(fitMenu).observe($('.chipRow'));
+document.fonts.ready.then(fitMenu);
+
+// Подсветка прокручивает только горизонтальную ленту, не саму страницу.
 const chipLinks = [...document.querySelectorAll('#chips a')];
 const chipObserver = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   chipLinks.forEach(a => {
     const on = a.getAttribute('href') === '#' + e.target.id;
     a.classList.toggle('on', on);
-    if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (on) centerChip(a);
   });
 }), { rootMargin: '-35% 0px -60% 0px' });
 document.querySelectorAll('.sec').forEach(s => chipObserver.observe(s));
@@ -240,6 +268,7 @@ $('#list').addEventListener('click', e => {
 });
 const fromHash = items.findIndex(p => '#' + p.id === location.hash);
 if (fromHash >= 0) open(fromHash, false);
+else if (location.hash.startsWith('#cat-')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
 /* ---------- режим сборки миниатюр: ?thumbs ---------- */
 if (new URLSearchParams(location.search).has('thumbs')) {

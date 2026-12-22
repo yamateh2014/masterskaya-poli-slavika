@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% block head %}<link rel="stylesheet" href="/categories.css?v=1">{% endblock %}
+{% block content %}
+<nav class="viewbar"><a href="/cabinet/">← Кабинет</a><a href="/cabinet/products/">Товары →</a></nav>
+<div class="viewbar heading">
+  <h1>Разделы</h1>
+  <a class="primary" id="addSection" href="{% if section %}{% url 'categories' %}{% endif %}#form">＋ Добавить раздел</a>
+</div>
+<div class="sections">
+  <section class="panel sectionList" aria-label="Порядок разделов">
+    <div class="viewbar"><h2>Порядок на витрине</h2><a href="/" target="_blank" rel="noopener">На сайт ↗</a></div>
+    <p>Передвигайте разделы стрелками. Пустые и скрытые разделы видны только в кабинете.</p>
+    {% for c in sections %}
+    <article id="section-{{c.id}}" {% if c.id == section.id %}class="current"{% endif %}>
+      <a class="sectionName" href="{% url 'edit_category' c.id %}#form">
+        <span class="icon" aria-hidden="true">{{c.emoji|default:"•"}}</span>
+        <span>{{c.title}}</span>
+      </a>
+      <div class="sectionMeta">
+        <a href="/cabinet/products/?cat={{c.id}}">Товары · {{c.total}}</a>
+        {% if not c.visible %}<span>Скрыт</span>{% elif not c.total %}<span>Пустой</span>{% elif not c.published %}<span>Все товары скрыты</span>{% elif c.published != c.total %}<span>На сайте · {{c.published}}</span>{% endif %}
+      </div>
+      <div class="sectionTools">
+        <form method="post" action="{% url 'change_category' c.id %}">
+          {% csrf_token %}<input type="hidden" name="revision" value="{{c.revision}}">
+          <button name="action" value="up" aria-label="Поднять раздел «{{c.title}}»" {% if forloop.first %}disabled{% endif %}>↑</button>
+          <button name="action" value="down" aria-label="Опустить раздел «{{c.title}}»" {% if forloop.last %}disabled{% endif %}>↓</button>
+        </form>
+        <a href="{% url 'edit_category' c.id %}#form">Изменить</a>
+      </div>
+    </article>
+    {% empty %}<p>Создайте первый раздел и добавьте в него товары.</p>{% endfor %}
+  </section>
+  <section class="panel sectionForm" id="form">
+    <div class="viewbar"><h2>{% if section %}Изменить раздел{% else %}Новый раздел{% endif %}</h2>
+      {% if section %}<a href="{% url 'categories' %}">Отмена</a>{% endif %}
+    </div>
+    <form method="post" id="sectionForm" action="{% if section %}{% url 'edit_category' section.pk %}{% else %}{% url 'categories' %}{% endif %}#form">
+      {% csrf_token %}{{form.non_field_errors}}
+      {% if section %}<input type="hidden" name="revision" value="{{section.revision}}">{% endif %}
+      <div class="fields">
+        <label>Значок{{form.emoji}}</label>
+        <label>Название{{form.title}}</label>
+      </div>
+      {{form.title.errors}}{{form.emoji.errors}}
+      <div class="icons" hidden>
+        {% for icon in icons %}<button type="button" aria-label="Значок {{icon}}">{{icon}}</button>{% endfor %}
+      </div>
+      <small>Можно вставить свой эмодзи или оставить поле пустым.</small>
+      <label class="check">{{form.visible}} Показывать на витрине</label>
+      {% if section %}
+      <div class="viewbar links"><a href="/cabinet/products/?cat={{section.pk}}">Товары · {{section.total}}</a>
+      <a href="/cabinet/products/new/?cat={{section.pk}}">＋ Добавить товар</a></div>
+      {% endif %}
+      {% if goods %}
+      <details class="moves" hidden {% if selected %}open{% endif %}>
+        <summary>Перенести товары сюда <span id="counter"></span></summary>
+        <small>Выбранные товары уйдут из прежних разделов. Цены, фото и видимость карточек сохранятся.</small>
+        <input type="hidden" id="move" name="move">
+        <input type="search" id="find" placeholder="Найти по названию" aria-label="Поиск товаров">
+        <div class="goods">
+          {% for key, p in goods %}
+          <label class="check"><input type="checkbox" value="{{key}}" {% if key in selected %}checked{% endif %}>
+          <span>{{p.name}}{% if not p.visible %} · скрыт{% endif %}<small>{{p.cat}}</small></span></label>
+          {% endfor %}
+          <p hidden>Таких товаров нет.</p>
+        </div>
+      </details>
+      {% endif %}
+      <button class="primary">{% if section %}Сохранить изменения{% else %}Создать раздел{% endif %}</button>
+    </form>
+    {% if section and not section.total %}
+    <details class="remove">
+      <summary>Удалить пустой раздел</summary>
+      <form method="post" action="{% url 'change_category' section.id %}">
+        {% csrf_token %}<input type="hidden" name="revision" value="{{section.revision}}">
+        <p>Удалить раздел «{{section.title}}»?</p>
+        <button class="plain" name="action" value="delete">Да, удалить</button>
+      </form>
+    </details>
+    {% endif %}
+  </section>
+</div>
+<script>
+{% if messages %}
+if ('BroadcastChannel' in window) {
+  const updates = new BroadcastChannel('catalog-sections')
+  updates.postMessage('refresh')
+  updates.close()
+}
+{% endif %}
+const icons = document.querySelector('.icons'), iconInput = document.querySelector('#id_emoji')
+if (document.querySelector('#addSection').getAttribute('href') === '#form') {
+  document.querySelector('#addSection').onclick = () => document.querySelector('#id_title').focus({preventScroll:true})
+}
+icons.hidden = false
+function matchIcon() {
+  for (const button of icons.children) button.setAttribute('aria-pressed', String(iconInput.value === button.textContent))
+}
+icons.onclick = event => {
+  const button = event.target.closest('button')
+  if (button) {
+    iconInput.value = button.textContent === iconInput.value ? '' : button.textContent
+    matchIcon()
+  }
+}
+iconInput.oninput = matchIcon
+matchIcon()
+const picker = document.querySelector('.moves')
+if (picker) {
+  picker.hidden = false
+  function selectGoods() {
+    const moved = [...picker.querySelectorAll('input:checked')].map(e=>e.value)
+    document.querySelector('#move').value = moved.join(',')
+    document.querySelector('#counter').textContent = moved.length ? '· '+moved.length : ''
+  }
+  picker.onchange = selectGoods
+  document.querySelector('#sectionForm').onsubmit = selectGoods
+  selectGoods()
+  const clean = s => s.toLocaleLowerCase('ru').replaceAll('ё','е').trim()
+  document.querySelector('#find').oninput = e => {
+    for (const row of picker.querySelectorAll('label')) row.hidden = !clean(row.textContent).includes(clean(e.target.value))
+    picker.querySelector('p').hidden = !!picker.querySelector('label:not([hidden])')
+  }
+}
+</script>
+{% endblock %}

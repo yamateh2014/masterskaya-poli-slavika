@@ -34,10 +34,27 @@ class Order(models.Model):
         ordering = ["-id"]
         constraints = [models.UniqueConstraint(fields=["owner", "token"], name="one_order_per_submit")]
 
+class Category(models.Model):
+    id = models.SlugField(primary_key=True, max_length=32)
+    title = models.CharField("Название", max_length=48)
+    emoji = models.CharField("Значок", max_length=16, blank=True)
+    position = models.PositiveIntegerField()
+    visible = models.BooleanField("Показывать на витрине", default=True)
+    revision = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["position", "id"]
+
+    def __str__(self):
+        label = f"{self.emoji} {self.title}".strip()
+        return label if self.visible else f"{label} (скрыт)"
+
+
 class Product(models.Model):
     slug = models.SlugField(unique=True, max_length=70)
     name = models.CharField("Название",max_length=85)
-    cat = models.CharField("Раздел",max_length=32)
+    cat = models.ForeignKey(Category, verbose_name="Раздел", db_column="cat",
+                            related_name="products", on_delete=models.PROTECT)
     price = models.PositiveIntegerField("Цена, ₽")
     large = models.PositiveIntegerField("Цена размера L, ₽",null=True,blank=True)
     note = models.CharField("Описание",max_length=550,blank=True)

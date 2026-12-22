@@ -22,11 +22,28 @@ h1{font-family:var(--hand);font-size:clamp(40px,6vw,74px);line-height:1;margin:0
 .cta:hover{transform:translateY(-1px)}.cta:active{transform:translateY(2px);box-shadow:0 2px 0 #8f2f1b}
 .cta.small{font-size:15px;padding:10px 18px}
 
-.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px max(24px,calc(50vw - 566px));background:#fbf6ebee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.catalogNav{position:sticky;top:0;z-index:5;padding:12px max(24px,calc(50% - 566px));background:#fbf6ebf7;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.chipRow{display:flex;gap:8px}
+.chips{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+#chips{flex:1}
+#chips a{max-width:100%;text-overflow:ellipsis;overflow:hidden}
+#chips:has(+ #allSections:not([hidden])){mask-image:linear-gradient(to right,#000 calc(100% - 12px),transparent)}
+#chips:has(+ #allSections:not([hidden]))::after{content:'';flex:none;width:4px}
 .chips::-webkit-scrollbar{display:none}
 .chips a{flex:none;text-decoration:none;color:var(--ink);background:#f1e7d6;padding:9px 16px;border-radius:999px;font-weight:800;font-size:15px;white-space:nowrap}
 .chips a:hover{background:#fff}
 .chips a.on{background:var(--ink);color:#fff}
+#allSections{flex:none;padding:0 14px;border:1px solid #e6d3af;border-radius:20px;background:#fff9ed;font:800 15px var(--round);cursor:pointer;color:var(--ink)}
+#allSections span{display:inline-block;font-size:18px;line-height:1;vertical-align:3px}
+#allSections[aria-expanded=true] span{transform:rotate(180deg);vertical-align:-2px}
+#sectionMenu{position:absolute;right:max(14px,calc(50% - 566px));top:calc(100% - 5px);width:min(610px,100% - 28px);max-height:58dvh;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));padding:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 24px #4f321527}
+#sectionMenu a{white-space:normal;overflow-wrap:anywhere;border-radius:12px}
+.sec h2,.v-cat{overflow-wrap:anywhere}
+.cabinetLinks{display:grid;gap:6px;text-align:center}
+.cabinetLinks:has(.authlink[hidden]){display:none}
+#manageCategories{color:var(--blue);font-size:14px;font-weight:900;text-decoration:none}
+#manageCategories:hover{text-decoration:underline}
+@media(max-width:850px){.catalogNav{padding-inline:14px}.cabinetLinks{width:100%}}
 
 main{max-width:1180px;margin:0 auto;padding:8px 24px 30px}
 .sec{scroll-margin-top:70px;padding-top:26px}
